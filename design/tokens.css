@@ -1,0 +1,41 @@
+/* Colour, type and spacing, exactly as in the design. */
+@font-face {
+  font-family: Archivo; /* SIL Open Font License, see prototype/archivo-LICENSE.txt */
+  src: url(prototype/archivo.woff2) format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%; /* the width axis is needed: long names narrow before they are cut */
+}
+:root {
+  --ground: #E4E9F0;  /* screen behind the cards, struck-out chips, quiet buttons */
+  --panel: #FFFFFF;   /* cards and sheet */
+  --ink: #0C1A30;     /* text, "leave now" */
+  --on-ink: #FFFFFF;
+  --mute: #56647B;    /* later departures, captions */
+  --line: #E1E6ED;    /* hairlines */
+  --late: #BF1328;    /* delays only */
+  --map-land: #EDF0F4;
+  --map-water: #BCD6EA;
+  --map-network: #CBD3DE;
+  --plate-ring: transparent;
+  --scrim: rgba(6, 12, 24, .5);
+  --radius-card: 14px;
+  --radius-sheet: 26px;
+  --radius-map: 16px;
+  --radius-choice: 12px;
+  --radius-leave-now: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #060B14;
+    --panel: #111A29;
+    --ink: #F3F6FB;
+    --on-ink: #0B1322;
+    --mute: #9CABC2;
+    --line: #202C40;
+    --late: #FF8573;
+    --map-land: #18212F;
+    --map-water: #0C304B;
+    --map-network: #37455B;
+    --plate-ring: rgba(255, 255, 255, .3); /* 1px inside edge, so black line 7 stays visible */
+  }
+}

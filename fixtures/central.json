@@ -1,0 +1,1342 @@
+{
+ "place": "Zähringerplatz",
+ "you": [47.376, 8.5452],
+ "now": "2026-12-30T10:02:30+0100",
+ "stops": [
+  {
+   "id": "8503499",
+   "name": "Polybahn",
+   "metres": 106,
+   "walk": 2,
+   "response": {
+    "stationboard": [
+     {
+      "category": "FUN",
+      "number": "24",
+      "to": "Zürich Polyterrasse",
+      "stop": {
+       "departure": "2026-12-30T10:00:00+0100",
+       "delay": null
+      }
+     },
+     {
+      "category": "FUN",
+      "number": "24",
+      "to": "Zürich Polyterrasse",
+      "stop": {
+       "departure": "2026-12-30T10:05:00+0100",
+       "delay": null
+      }
+     },
+     {
+      "category": "FUN",
+      "number": "24",
+      "to": "Zürich Polyterrasse",
+      "stop": {
+       "departure": "2026-12-30T10:10:00+0100",
+       "delay": null
+      }
+     },
+     {
+      "category": "FUN",
+      "number": "24",
+      "to": "Zürich Polyterrasse",
+      "stop": {
+       "departure": "2026-12-30T10:15:00+0100",
+       "delay": null
+      }
+     },
+     {
+      "category": "FUN",
+      "number": "24",
+      "to": "Zürich Polyterrasse",
+      "stop": {
+       "departure": "2026-12-30T10:20:00+0100",
+       "delay": null
+      }
+     },
+     {
+      "category": "FUN",
+      "number": "24",
+      "to": "Zürich Polyterrasse",
+      "stop": {
+       "departure": "2026-12-30T10:25:00+0100",
+       "delay": null
+      }
+     },
+     {
+      "category": "FUN",
+      "number": "24",
+      "to": "Zürich Polyterrasse",
+      "stop": {
+       "departure": "2026-12-30T10:30:00+0100",
+       "delay": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "8588078",
+   "name": "Central",
+   "metres": 133,
+   "walk": 3,
+   "response": {
+    "stationboard": [
+     {
+      "category": "T",
+      "number": "3",
+      "to": "Zürich, Albisrieden",
+      "stop": {
+       "departure": "2026-12-30T09:59:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "4",
+      "to": "Zürich Altstetten, Bahnhof N",
+      "stop": {
+       "departure": "2026-12-30T09:59:00+0100",
+       "delay": 1
+      }
+     },
+     {
+      "category": "T",
+      "number": "4",
+      "to": "Zürich, Rehalp",
+      "stop": {
+       "departure": "2026-12-30T09:59:00+0100",
+       "delay": 1
+      }
+     },
+     {
+      "category": "T",
+      "number": "7",
+      "to": "Stettbach, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:01:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "15",
+      "to": "Zürich Tiefenbrunnen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:02:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "31",
+      "to": "Zürich, Hermetschloo",
+      "stop": {
+       "departure": "2026-12-30T10:02:00+0100",
+       "delay": 2
+      }
+     },
+     {
+      "category": "T",
+      "number": "10",
+      "to": "Zürich Flughafen, Fracht",
+      "stop": {
+       "departure": "2026-12-30T10:03:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "10",
+      "to": "Zürich, Bahnhofplatz/HB",
+      "stop": {
+       "departure": "2026-12-30T10:03:00+0100",
+       "delay": 1
+      }
+     },
+     {
+      "category": "T",
+      "number": "3",
+      "to": "Zürich, Klusplatz",
+      "stop": {
+       "departure": "2026-12-30T10:04:00+0100",
+       "delay": 1
+      }
+     },
+     {
+      "category": "T",
+      "number": "15",
+      "to": "Zürich, Bucheggplatz",
+      "stop": {
+       "departure": "2026-12-30T10:04:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "46",
+      "to": "Zürich, Bahnhofquai/HB",
+      "stop": {
+       "departure": "2026-12-30T10:04:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "7",
+      "to": "Zürich, Wollishoferplatz",
+      "stop": {
+       "departure": "2026-12-30T10:05:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "31",
+      "to": "Zürich, Kienastenwies",
+      "stop": {
+       "departure": "2026-12-30T10:06:00+0100",
+       "delay": 2
+      }
+     },
+     {
+      "category": "T",
+      "number": "3",
+      "to": "Zürich, Albisrieden",
+      "stop": {
+       "departure": "2026-12-30T10:07:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "4",
+      "to": "Zürich Altstetten, Bahnhof N",
+      "stop": {
+       "departure": "2026-12-30T10:07:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "4",
+      "to": "Zürich, Rehalp",
+      "stop": {
+       "departure": "2026-12-30T10:07:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "6",
+      "to": "Zürich, Zoo",
+      "stop": {
+       "departure": "2026-12-30T10:07:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "7",
+      "to": "Stettbach, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:08:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "6",
+      "to": "Zürich, Bahnhofplatz/HB",
+      "stop": {
+       "departure": "2026-12-30T10:09:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "15",
+      "to": "Zürich Tiefenbrunnen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:10:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "10",
+      "to": "Zürich Flughafen, Fracht",
+      "stop": {
+       "departure": "2026-12-30T10:11:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "10",
+      "to": "Zürich, Bahnhofplatz/HB",
+      "stop": {
+       "departure": "2026-12-30T10:11:00+0100",
+       "delay": 1
+      }
+     },
+     {
+      "category": "T",
+      "number": "3",
+      "to": "Zürich, Klusplatz",
+      "stop": {
+       "departure": "2026-12-30T10:12:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "46",
+      "to": "Zürich, Bahnhofquai/HB",
+      "stop": {
+       "departure": "2026-12-30T10:12:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "7",
+      "to": "Zürich, Wollishoferplatz",
+      "stop": {
+       "departure": "2026-12-30T10:13:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "3",
+      "to": "Zürich, Albisrieden",
+      "stop": {
+       "departure": "2026-12-30T10:14:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "4",
+      "to": "Zürich Altstetten, Bahnhof N",
+      "stop": {
+       "departure": "2026-12-30T10:14:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "4",
+      "to": "Zürich, Rehalp",
+      "stop": {
+       "departure": "2026-12-30T10:14:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "31",
+      "to": "Zürich, Kienastenwies",
+      "stop": {
+       "departure": "2026-12-30T10:14:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "7",
+      "to": "Stettbach, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:16:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "15",
+      "to": "Zürich Tiefenbrunnen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:17:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "31",
+      "to": "Zürich, Hermetschloo",
+      "stop": {
+       "departure": "2026-12-30T10:17:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "10",
+      "to": "Zürich Flughafen, Fracht",
+      "stop": {
+       "departure": "2026-12-30T10:18:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "10",
+      "to": "Zürich, Bahnhofplatz/HB",
+      "stop": {
+       "departure": "2026-12-30T10:18:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "3",
+      "to": "Zürich, Klusplatz",
+      "stop": {
+       "departure": "2026-12-30T10:19:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "15",
+      "to": "Zürich, Bucheggplatz",
+      "stop": {
+       "departure": "2026-12-30T10:19:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "46",
+      "to": "Zürich, Bahnhofquai/HB",
+      "stop": {
+       "departure": "2026-12-30T10:19:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "7",
+      "to": "Zürich, Wollishoferplatz",
+      "stop": {
+       "departure": "2026-12-30T10:20:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "31",
+      "to": "Zürich, Kienastenwies",
+      "stop": {
+       "departure": "2026-12-30T10:21:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "3",
+      "to": "Zürich, Albisrieden",
+      "stop": {
+       "departure": "2026-12-30T10:22:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "4",
+      "to": "Zürich Altstetten, Bahnhof N",
+      "stop": {
+       "departure": "2026-12-30T10:22:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "4",
+      "to": "Zürich, Rehalp",
+      "stop": {
+       "departure": "2026-12-30T10:22:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "6",
+      "to": "Zürich, Zoo",
+      "stop": {
+       "departure": "2026-12-30T10:22:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "7",
+      "to": "Stettbach, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:23:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "6",
+      "to": "Zürich, Bahnhofplatz/HB",
+      "stop": {
+       "departure": "2026-12-30T10:24:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "15",
+      "to": "Zürich Tiefenbrunnen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:25:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "31",
+      "to": "Zürich, Hermetschloo",
+      "stop": {
+       "departure": "2026-12-30T10:25:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "10",
+      "to": "Zürich Flughafen, Fracht",
+      "stop": {
+       "departure": "2026-12-30T10:26:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "15",
+      "to": "Zürich, Bucheggplatz",
+      "stop": {
+       "departure": "2026-12-30T10:26:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "10",
+      "to": "Zürich, Bahnhofplatz/HB",
+      "stop": {
+       "departure": "2026-12-30T10:26:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "3",
+      "to": "Zürich, Klusplatz",
+      "stop": {
+       "departure": "2026-12-30T10:27:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "46",
+      "to": "Zürich, Bahnhofquai/HB",
+      "stop": {
+       "departure": "2026-12-30T10:27:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "3",
+      "to": "Zürich, Albisrieden",
+      "stop": {
+       "departure": "2026-12-30T10:29:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "4",
+      "to": "Zürich Altstetten, Bahnhof N",
+      "stop": {
+       "departure": "2026-12-30T10:29:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "4",
+      "to": "Zürich, Rehalp",
+      "stop": {
+       "departure": "2026-12-30T10:29:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "31",
+      "to": "Zürich, Kienastenwies",
+      "stop": {
+       "departure": "2026-12-30T10:29:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "15",
+      "to": "Zürich Tiefenbrunnen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:32:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "31",
+      "to": "Zürich, Hermetschloo",
+      "stop": {
+       "departure": "2026-12-30T10:32:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "6",
+      "to": "Zürich, Bahnhofplatz/HB",
+      "stop": {
+       "departure": "2026-12-30T10:32:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "10",
+      "to": "Zürich Flughafen, Fracht",
+      "stop": {
+       "departure": "2026-12-30T10:33:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "10",
+      "to": "Zürich, Bahnhofplatz/HB",
+      "stop": {
+       "departure": "2026-12-30T10:33:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "3",
+      "to": "Zürich, Klusplatz",
+      "stop": {
+       "departure": "2026-12-30T10:34:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "15",
+      "to": "Zürich, Bucheggplatz",
+      "stop": {
+       "departure": "2026-12-30T10:34:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "46",
+      "to": "Zürich, Bahnhofquai/HB",
+      "stop": {
+       "departure": "2026-12-30T10:34:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "7",
+      "to": "Zürich, Wollishoferplatz",
+      "stop": {
+       "departure": "2026-12-30T10:35:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "31",
+      "to": "Zürich, Kienastenwies",
+      "stop": {
+       "departure": "2026-12-30T10:36:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "3",
+      "to": "Zürich, Albisrieden",
+      "stop": {
+       "departure": "2026-12-30T10:37:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "4",
+      "to": "Zürich Altstetten, Bahnhof N",
+      "stop": {
+       "departure": "2026-12-30T10:37:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "4",
+      "to": "Zürich, Rehalp",
+      "stop": {
+       "departure": "2026-12-30T10:37:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "6",
+      "to": "Zürich, Zoo",
+      "stop": {
+       "departure": "2026-12-30T10:37:00+0100",
+       "delay": 0
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "8587349",
+   "name": "Bahnhofquai/HB",
+   "metres": 313,
+   "walk": 6,
+   "response": {
+    "stationboard": [
+     {
+      "category": "B",
+      "number": "46",
+      "to": "Zürich, Rütihof",
+      "stop": {
+       "departure": "2026-12-30T10:01:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "13",
+      "to": "Zürich, Albisgütli",
+      "stop": {
+       "departure": "2026-12-30T10:02:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "14",
+      "to": "Zürich, Seebach",
+      "stop": {
+       "departure": "2026-12-30T10:02:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "4",
+      "to": "Zürich Altstetten, Bahnhof N",
+      "stop": {
+       "departure": "2026-12-30T10:02:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "14",
+      "to": "Zürich, Triemliplatz",
+      "stop": {
+       "departure": "2026-12-30T10:04:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "13",
+      "to": "Zürich, Frankental",
+      "stop": {
+       "departure": "2026-12-30T10:05:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "4",
+      "to": "Zürich, Rehalp",
+      "stop": {
+       "departure": "2026-12-30T10:05:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich, Auzelg",
+      "stop": {
+       "departure": "2026-12-30T10:06:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "17",
+      "to": "Zürich, Werdhölzli",
+      "stop": {
+       "departure": "2026-12-30T10:07:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "17",
+      "to": "Zürich, Bahnhofplatz/HB",
+      "stop": {
+       "departure": "2026-12-30T10:07:00+0100",
+       "delay": 1
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich Tiefenbrunnen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:08:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "46",
+      "to": "Zürich, Rütihof",
+      "stop": {
+       "departure": "2026-12-30T10:08:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "4",
+      "to": "Zürich Altstetten, Bahnhof N",
+      "stop": {
+       "departure": "2026-12-30T10:09:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "13",
+      "to": "Zürich, Albisgütli",
+      "stop": {
+       "departure": "2026-12-30T10:10:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "14",
+      "to": "Zürich, Seebach",
+      "stop": {
+       "departure": "2026-12-30T10:10:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "13",
+      "to": "Zürich, Frankental",
+      "stop": {
+       "departure": "2026-12-30T10:12:00+0100",
+       "delay": 1
+      }
+     },
+     {
+      "category": "T",
+      "number": "14",
+      "to": "Zürich, Triemliplatz",
+      "stop": {
+       "departure": "2026-12-30T10:12:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "4",
+      "to": "Zürich, Rehalp",
+      "stop": {
+       "departure": "2026-12-30T10:12:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich, Auzelg",
+      "stop": {
+       "departure": "2026-12-30T10:13:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "17",
+      "to": "Zürich, Werdhölzli",
+      "stop": {
+       "departure": "2026-12-30T10:14:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich Tiefenbrunnen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:15:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "17",
+      "to": "Zürich, Bahnhofplatz/HB",
+      "stop": {
+       "departure": "2026-12-30T10:15:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "46",
+      "to": "Zürich, Rütihof",
+      "stop": {
+       "departure": "2026-12-30T10:16:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "13",
+      "to": "Zürich, Albisgütli",
+      "stop": {
+       "departure": "2026-12-30T10:17:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "14",
+      "to": "Zürich, Seebach",
+      "stop": {
+       "departure": "2026-12-30T10:17:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "4",
+      "to": "Zürich Altstetten, Bahnhof N",
+      "stop": {
+       "departure": "2026-12-30T10:17:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "14",
+      "to": "Zürich, Triemliplatz",
+      "stop": {
+       "departure": "2026-12-30T10:19:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "13",
+      "to": "Zürich, Frankental",
+      "stop": {
+       "departure": "2026-12-30T10:20:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "4",
+      "to": "Zürich, Rehalp",
+      "stop": {
+       "departure": "2026-12-30T10:20:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich, Auzelg",
+      "stop": {
+       "departure": "2026-12-30T10:21:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "17",
+      "to": "Zürich, Werdhölzli",
+      "stop": {
+       "departure": "2026-12-30T10:22:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "17",
+      "to": "Zürich, Bahnhofplatz/HB",
+      "stop": {
+       "departure": "2026-12-30T10:22:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich Tiefenbrunnen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:23:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "46",
+      "to": "Zürich, Rütihof",
+      "stop": {
+       "departure": "2026-12-30T10:23:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "4",
+      "to": "Zürich Altstetten, Bahnhof N",
+      "stop": {
+       "departure": "2026-12-30T10:24:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "14",
+      "to": "Zürich, Seebach",
+      "stop": {
+       "departure": "2026-12-30T10:25:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "13",
+      "to": "Zürich, Frankental",
+      "stop": {
+       "departure": "2026-12-30T10:27:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "14",
+      "to": "Zürich, Triemliplatz",
+      "stop": {
+       "departure": "2026-12-30T10:27:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "4",
+      "to": "Zürich, Rehalp",
+      "stop": {
+       "departure": "2026-12-30T10:27:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich, Auzelg",
+      "stop": {
+       "departure": "2026-12-30T10:28:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "17",
+      "to": "Zürich, Werdhölzli",
+      "stop": {
+       "departure": "2026-12-30T10:29:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich Tiefenbrunnen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:30:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "17",
+      "to": "Zürich, Bahnhofplatz/HB",
+      "stop": {
+       "departure": "2026-12-30T10:30:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "46",
+      "to": "Zürich, Rütihof",
+      "stop": {
+       "departure": "2026-12-30T10:31:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "13",
+      "to": "Zürich, Albisgütli",
+      "stop": {
+       "departure": "2026-12-30T10:32:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "14",
+      "to": "Zürich, Seebach",
+      "stop": {
+       "departure": "2026-12-30T10:32:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "4",
+      "to": "Zürich Altstetten, Bahnhof N",
+      "stop": {
+       "departure": "2026-12-30T10:32:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "14",
+      "to": "Zürich, Triemliplatz",
+      "stop": {
+       "departure": "2026-12-30T10:34:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "13",
+      "to": "Zürich, Frankental",
+      "stop": {
+       "departure": "2026-12-30T10:35:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "4",
+      "to": "Zürich, Rehalp",
+      "stop": {
+       "departure": "2026-12-30T10:35:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich, Auzelg",
+      "stop": {
+       "departure": "2026-12-30T10:36:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "17",
+      "to": "Zürich, Werdhölzli",
+      "stop": {
+       "departure": "2026-12-30T10:37:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich Tiefenbrunnen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:38:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "46",
+      "to": "Zürich, Rütihof",
+      "stop": {
+       "departure": "2026-12-30T10:38:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "4",
+      "to": "Zürich Altstetten, Bahnhof N",
+      "stop": {
+       "departure": "2026-12-30T10:39:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "13",
+      "to": "Zürich, Albisgütli",
+      "stop": {
+       "departure": "2026-12-30T10:40:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "14",
+      "to": "Zürich, Seebach",
+      "stop": {
+       "departure": "2026-12-30T10:40:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "13",
+      "to": "Zürich, Frankental",
+      "stop": {
+       "departure": "2026-12-30T10:42:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "14",
+      "to": "Zürich, Triemliplatz",
+      "stop": {
+       "departure": "2026-12-30T10:42:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "4",
+      "to": "Zürich, Rehalp",
+      "stop": {
+       "departure": "2026-12-30T10:42:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich, Auzelg",
+      "stop": {
+       "departure": "2026-12-30T10:43:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "17",
+      "to": "Zürich, Werdhölzli",
+      "stop": {
+       "departure": "2026-12-30T10:44:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich Tiefenbrunnen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:45:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "17",
+      "to": "Zürich, Bahnhofplatz/HB",
+      "stop": {
+       "departure": "2026-12-30T10:45:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "46",
+      "to": "Zürich, Rütihof",
+      "stop": {
+       "departure": "2026-12-30T10:46:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "13",
+      "to": "Zürich, Albisgütli",
+      "stop": {
+       "departure": "2026-12-30T10:47:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "14",
+      "to": "Zürich, Seebach",
+      "stop": {
+       "departure": "2026-12-30T10:47:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "4",
+      "to": "Zürich Altstetten, Bahnhof N",
+      "stop": {
+       "departure": "2026-12-30T10:47:00+0100",
+       "delay": 0
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Departures near you, prototype</title>
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+body{margin:0}
+.zb{--ground:#E4E9F0;--panel:#fff;--ink:#0C1A30;--mute:#56647B;--line:#E1E6ED;--late:#BF1328;--land:#EDF0F4;--water:#BCD6EA;--net:#CBD3DE;--on:#fff;--ring:transparent}
+.zb[data-theme=dark]{--ground:#060B14;--panel:#111A29;--ink:#F3F6FB;--mute:#9CABC2;--line:#202C40;--late:#FF8573;--land:#18212F;--water:#0C304B;--net:#37455B;--on:#0B1322;--ring:rgba(255,255,255,.3)}
+.zb button{font:inherit;color:inherit;border:0;margin:0;background:none;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.zb button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.zb .cell:active{background:var(--line)}
+.zb .gh{color:var(--mute);background:var(--ground);border-radius:4px;padding:0 5px;text-decoration:line-through;text-decoration-thickness:1.5px}
+.zb .fo{color:var(--mute)}
+.zb .dl{color:var(--late);font-weight:700;margin-left:1px}
+.zb .go{background:var(--ink);color:var(--on);border-radius:8px}
+@keyframes zbup{from{transform:translateY(64px)}to{transform:none}}
+@keyframes zbp{from{transform:scale(.7);opacity:.55}to{transform:scale(1.9);opacity:0}}
+.zb .sheet{animation:zbup .28s cubic-bezier(.2,.8,.2,1)}
+.zb .pulse{animation:zbp 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){.zb .sheet,.zb .pulse{animation:none}}
+body{min-height:100vh;display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:center;background:#C9D1DC;font-family:Archivo,sans-serif;color:#0C1A30}
+body.bare{display:block;background:none}body.bare aside{display:none}
+#phone{border-radius:44px;overflow:hidden}body.bare #phone{border-radius:0}
+aside{display:grid;gap:14px;width:230px;font-size:15px}aside label{display:grid;gap:5px;font-weight:600}aside select,aside input{font:inherit;padding:8px;border-radius:8px;border:1px solid #8A97AB;background:#fff}aside p{margin:0;line-height:1.4}
+</style>
+</head>
+<body>
+<div id="phone"></div>
+<aside>
+<label>Place<select id="c-place"><option value="lake">Stadthausquai (boats)</option><option value="central">Zähringerplatz (busiest)</option><option value="hill">Rigistrasse (quiet)</option></select></label>
+<label>Theme<select id="c-theme"><option>light</option><option>dark</option></select></label>
+<label>Walking time ×<input id="c-pace" type="number" min="0.6" max="2" step="0.1" value="1"></label>
+<p>Real departures from 30 December 2026, played forward from 10:02:30.</p>
+</aside>
+
+<!-- The screen. {{x}} reads x from renderVals() in app.js. sc-for repeats, sc-if shows or hides. -->
+<template id="screen">
+<div class="zb" data-theme="{{theme}}" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; padding: 40px 10px 22px; display: flex; flex-direction: column; gap: 8px; background: var(--ground); color: var(--ink); font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-variant-numeric: tabular-nums">
+  <header style="display: flex; align-items: center; justify-content: space-between; height: 44px; flex: none; padding: 0 6px 0 2px">
+    <button onClick="{{nextPlace}}" aria-label="{{placeAria}}" style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 8px">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M15 1 1 6.6l6 2.4 2.4 6z" fill="currentColor"></path></svg>
+      <span style="font-size: 18px; font-weight: 700; letter-spacing: -.01em">{{placeName}}</span>
+      <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="m1.5 1.5 4.500 4.500 4.500-4.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    </button>
+    <div style="font-size: 18px; font-weight: 700">{{clock}}</div>
+  </header>
+
+  <sc-for list="{{stops}}" as="s" hint-placeholder-count="3">
+    <section style="flex: none; background: var(--panel); border-radius: 14px; overflow: hidden">
+      <div style="display: flex; align-items: center; justify-content: space-between; height: 32px; padding: 0 12px 0 11px; border-bottom: 1px solid var(--line)">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -.005em">{{s.name}}</h2>
+        <div style="display: flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 600">
+          <svg width="13" height="16" viewBox="0 0 13 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.800" cy="2" r="1.500" fill="currentColor" stroke="none"></circle><path d="M6.300 5.300 7 9.700l3 1.700.8 3.400M7 9.700l-1.300 2.300L3 14.800M6.300 5.300 3.300 7l-.5 2.300M6.600 5.500l2 2 2.200.5"></path></svg>
+          <span>{{s.walk}} min walk</span>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: {{cols}}">
+        <sc-for list="{{s.cells}}" as="c" hint-placeholder-count="6">
+          <button class="cell" onClick="{{c.open}}" aria-label="{{c.aria}}" style="grid-column: {{c.span}}; box-sizing: border-box; min-width: 0; height: {{rowH}}px; padding: 0 9px 0 11px; display: flex; align-items: center; gap: 9px; box-shadow: 1px 1px 0 var(--line)">
+            <span style="flex: none; display: flex; flex-direction: column; gap: 2px; align-items: center">
+              <sc-for list="{{c.plates}}" as="p" hint-placeholder-count="1">
+                <span style="{{p.css}}"><sc-if value="{{p.boat}}" hint-placeholder-val="{{ false }}"><svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M1.500 10h19l-3 5.500H4.500zM5 8.800 6.200 5H14l2.600 3.800zM9 4V1h2.600v3z" fill="#fff"></path></svg></sc-if>{{p.txt}}</span>
+              </sc-for>
+            </span>
+            <span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: {{fz.to}}px; font-weight: 600; line-height: 1.120; font-stretch: {{c.fs}}; white-space: {{fz.wrap}}; overflow: hidden; text-overflow: ellipsis">{{c.to}}</span>
+              <span style="display: flex; align-items: baseline; gap: {{fz.gap}}px; font-size: {{fz.sub}}px; font-weight: 500; line-height: 1.150; white-space: nowrap; font-stretch: 90%">
+                <sc-for list="{{c.sub}}" as="t" hint-placeholder-count="2">
+                  <span class="{{t.k}}" style="{{t.css}}">{{t.t}}<sc-if value="{{t.d}}" hint-placeholder-val="{{ false }}"><span class="dl">{{t.d}}</span></sc-if></span>
+                </sc-for>
+              </span>
+            </span>
+            <span style="flex: none; display: flex; align-items: baseline; gap: 3px">
+              <sc-if value="{{c.late}}" hint-placeholder-val="{{ false }}"><span class="dl" style="font-size: {{fz.sub}}px; font-stretch: 90%">{{c.late}}</span></sc-if>
+              <span class="{{c.goCls}}" style="display: inline-flex; align-items: baseline; padding: {{c.goPad}}; font-size: {{c.big.z}}px; font-weight: 700; line-height: 1; letter-spacing: -.02em"><sc-if value="{{c.goCls}}" hint-placeholder-val="{{ false }}"><svg width="{{fz.wi}}" height="{{fz.wh}}" viewBox="0 0 13 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 3px; align-self: center"><circle cx="6.800" cy="2" r="1.500" fill="currentColor" stroke="none"></circle><path d="M6.300 5.300 7 9.700l3 1.700.8 3.400M7 9.700l-1.300 2.300L3 14.800M6.300 5.300 3.300 7l-.5 2.300M6.600 5.500l2 2 2.200.5"></path></svg></sc-if>{{c.big.t}}<sc-if value="{{c.big.u}}" hint-placeholder-val="{{ true }}"><span style="font-weight: 500">’</span></sc-if></span>
+            </span>
+          </button>
+        </sc-for>
+        <sc-if value="{{s.note}}" hint-placeholder-val="{{ false }}">
+          <div style="grid-column: {{s.note.span}}; box-sizing: border-box; min-height: 42px; padding: 0 11px; display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 500; color: var(--mute); font-stretch: 90%">
+            <sc-for list="{{s.note.plates}}" as="p" hint-placeholder-count="2"><span style="{{p.css}}">{{p.txt}}</span></sc-for>
+            <span style="margin-left: 5px; line-height: 1.150">{{s.note.text}}</span>
+          </div>
+        </sc-if>
+      </div>
+    </section>
+  </sc-for>
+
+  <sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
+    <button onClick="{{close}}" aria-label="Close" tabindex="-1" style="position: absolute; inset: 0; width: 100%; background: rgba(6,12,24,.5)"></button>
+    <div class="sheet" role="dialog" aria-label="{{v.aria}}" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 14px 12px 24px; border-radius: 26px 26px 0 0; background: var(--panel); display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; gap: 12px; padding-left: 4px">
+        <span style="{{v.plate.css}}"><sc-if value="{{v.plate.boat}}" hint-placeholder-val="{{ false }}"><svg width="32" height="26" viewBox="0 0 22 18" aria-hidden="true"><path d="M1.500 10h19l-3 5.500H4.500zM5 8.800 6.200 5H14l2.600 3.800zM9 4V1h2.600v3z" fill="#fff"></path></svg></sc-if>{{v.plate.txt}}</span>
+        <div style="flex: 1; min-width: 0">
+          <div style="font-size: 22px; font-weight: 700; line-height: 1.100; letter-spacing: -.015em; font-stretch: 94%">{{v.to}}</div>
+          <div style="font-size: 14px; font-weight: 500; color: var(--mute); margin-top: 2px">from {{v.from}}</div>
+        </div>
+        <button onClick="{{close}}" aria-label="Close" style="flex: none; width: 44px; height: 44px; border-radius: 22px; background: var(--ground); display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m1.500 1.500 11 11m0-11-11 11" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"></path></svg></button>
+      </div>
+
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; padding: 0 4px">
+        <div>
+          <div style="font-size: 54px; font-weight: 700; line-height: .86; letter-spacing: -.035em">{{v.count}}</div>
+          <div style="display: flex; gap: 6px; margin-top: 10px; font-size: 14px; font-weight: 500; color: var(--mute)"><sc-if value="{{v.late}}" hint-placeholder-val="{{ false }}"><span style="text-decoration: line-through">{{v.plan}}</span></sc-if><span style="color: var(--ink); font-weight: 600">{{v.exp}}</span><span class="{{v.stCls}}">{{v.status}}</span></div>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px">
+          <span style="font-size: 14px; font-weight: 500; color: var(--mute)">{{v.goLab}}</span>
+          <span style="{{v.goCss}}"><svg width="{{v.gi.w}}" height="{{v.gi.h}}" viewBox="0 0 13 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.800" cy="2" r="1.500" fill="currentColor" stroke="none"></circle><path d="M6.300 5.300 7 9.700l3 1.700.8 3.400M7 9.700l-1.300 2.300L3 14.800M6.300 5.300 3.300 7l-.5 2.300M6.600 5.500l2 2 2.200.5"></path></svg>{{v.go}}</span>
+        </div>
+      </div>
+
+      <div style="position: relative; height: 226px; border-radius: 16px; overflow: hidden; background: var(--land)">
+        <svg width="366" height="226" viewBox="0 0 366 226" role="img" aria-label="{{v.where}}" style="display: block">
+          <path d="{{m.lake}}" fill="var(--water)"></path>
+          <path d="{{m.limmat}}" fill="none" stroke="var(--water)" stroke-width="{{m.w1}}" stroke-linejoin="round" stroke-linecap="round"></path>
+          <path d="{{m.sihl}}" fill="none" stroke="var(--water)" stroke-width="{{m.w2}}" stroke-linejoin="round" stroke-linecap="round"></path>
+          <path d="{{m.net}}" fill="none" stroke="var(--net)" stroke-width="2" stroke-linejoin="round"></path>
+          <path d="{{m.route}}" fill="none" stroke="{{v.ln}}" stroke-opacity=".42" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path>
+          <path d="{{m.ahead}}" fill="none" stroke="{{v.cs}}" stroke-width="{{v.cw}}" stroke-linejoin="round" stroke-linecap="round"></path>
+          <path d="{{m.ahead}}" fill="none" stroke="{{v.ln}}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"></path>
+          <path d="{{m.walk}}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="0.100 6" stroke-linecap="round"></path>
+          <sc-for list="{{m.dots}}" as="d" hint-placeholder-count="4"><circle cx="{{d.x}}" cy="{{d.y}}" r="{{d.r}}" fill="var(--panel)" stroke="{{d.s}}" stroke-width="{{d.w}}"></circle></sc-for>
+          <circle cx="{{m.me.x}}" cy="{{m.me.y}}" r="7" fill="var(--ink)" stroke="var(--panel)" stroke-width="3"></circle>
+          <sc-for list="{{m.labels}}" as="l" hint-placeholder-count="2"><text x="{{l.x}}" y="{{l.y}}" text-anchor="{{l.a}}" font-size="13" font-weight="{{l.w}}" fill="{{l.f}}" stroke="var(--land)" stroke-width="4" stroke-linejoin="round" paint-order="stroke" style="font-stretch: 90%">{{l.t}}</text></sc-for>
+          <g transform="{{m.veh}}">
+            <circle class="pulse" r="17" fill="{{v.col}}" opacity="0"></circle>
+            <rect x="{{m.vr.x}}" y="-14" width="{{m.vr.w}}" height="28" rx="{{m.vr.r}}" fill="{{v.col}}" stroke="#fff" stroke-width="2.500"></rect>
+            <text x="0" y="5.500" text-anchor="middle" font-size="16" font-weight="700" fill="{{v.fg}}">{{v.mark}}</text>
+            <sc-if value="{{v.plate.boat}}" hint-placeholder-val="{{ false }}"><path d="M1.500 10h19l-3 5.500H4.500zM5 8.800 6.200 5H14l2.600 3.800zM9 4V1h2.600v3z" fill="#fff" transform="translate(-11 -9)"></path></sc-if>
+          </g>
+        </svg>
+      </div>
+      <div style="display: flex; justify-content: space-between; gap: 12px; padding: 0 4px; margin-top: -3px; font-size: 14px; line-height: 1.200"><span style="font-weight: 600">{{v.where}}</span><span style="flex: none; color: var(--mute); font-weight: 500">{{v.age}}</span></div>
+
+      <svg width="366" height="84" viewBox="0 0 366 84" role="img" aria-label="{{v.race}}" style="display: block">
+        <path d="M310 4V80" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"></path>
+        <text x="4" y="27" font-size="14" font-weight="600" fill="var(--ink)" style="font-stretch: 90%">{{v.kind}}</text>
+        <text x="4" y="68" font-size="14" font-weight="600" fill="var(--ink)">You</text>
+        <path d="M78 22H306" stroke="var(--ink)" stroke-width="{{v.cl}}" stroke-linecap="round"></path>
+        <path d="M78 22H306" stroke="{{v.ln}}" stroke-width="6" stroke-linecap="round"></path>
+        <sc-for list="{{r.ticks}}" as="k" hint-placeholder-count="4"><circle cx="{{k.x}}" cy="22" r="3.500" fill="var(--panel)" stroke="{{v.tk}}" stroke-width="2"></circle></sc-for>
+        <path d="M78 63H306" stroke="var(--net)" stroke-width="3" stroke-dasharray="0.100 7" stroke-linecap="round"></path>
+        <path d="{{r.go}}" stroke="var(--ink)" stroke-width="3" stroke-dasharray="0.100 7" stroke-linecap="round"></path>
+        <circle cx="{{r.you}}" cy="63" r="8" fill="var(--ink)" stroke="var(--panel)" stroke-width="3"></circle>
+        <g transform="{{r.veh}}"><rect x="{{m.vr.x}}" y="-13" width="{{m.vr.w}}" height="26" rx="{{m.vr.r}}" fill="{{v.col}}" stroke="var(--panel)" stroke-width="2.500"></rect><text x="0" y="5.500" text-anchor="middle" font-size="15" font-weight="700" fill="{{v.fg}}">{{v.mark}}</text><sc-if value="{{v.plate.boat}}" hint-placeholder-val="{{ false }}"><path d="M1.500 10h19l-3 5.500H4.500zM5 8.800 6.200 5H14l2.600 3.800zM9 4V1h2.600v3z" fill="#fff" transform="translate(-11 -9)"></path></sc-if></g>
+        <text x="321" y="27" font-size="14" font-weight="600" fill="var(--ink)">{{r.t1}}</text>
+        <text x="321" y="68" font-size="14" font-weight="600" fill="var(--ink)">{{r.t2}}</text>
+      </svg>
+
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{v.next}}" as="n" hint-placeholder-count="3">
+          <button onClick="{{n.pick}}" aria-pressed="{{n.on}}" aria-label="{{n.aria}}" style="{{n.css}}"><sc-if value="{{n.plate}}" hint-placeholder-val="{{ false }}"><span style="{{n.plate.css}}">{{n.plate.txt}}</span></sc-if><span>{{n.t}}</span><sc-if value="{{n.d}}" hint-placeholder-val="{{ false }}"><span class="{{n.dc}}" style="font-size: 13px">{{n.d}}</span></sc-if></button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</template>
+<script src="render.js"></script>
+<script src="app.js"></script>
+<script src="start.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { buildBoard, layout, seconds, selectStops, shortName, walkMinutes } from './board.mjs';
+import { locate } from './position.mjs';
+
+const load = (f) => JSON.parse(readFileSync(new URL('../' + f, import.meta.url)));
+const names = load('data/names.json'), routes = load('data/routes.json');
+
+for (const place of ['lake', 'central', 'hill']) {
+  test(`board: ${place} matches the design at 10:02:30`, () => {
+    const f = load(`fixtures/${place}.json`), want = load(`fixtures/${place}.expected.json`);
+    const board = buildBoard({ stops: f.stops, now: seconds(f.now), names, routes });
+    assert.deepEqual(board, want.board);
+    assert.deepEqual(layout(board, 844), want.layout);
+  });
+  test(`walking time: ${place}`, () => { for (const s of load(`fixtures/${place}.json`).stops) assert.equal(walkMinutes(s.metres), s.walk, s.name); });
+}
+
+test('a departure stops being reachable the second it is closer than the walk', () => {
+  const f = load('fixtures/lake.json'), s = [f.stops[0]], row = (iso) => buildBoard({ stops: s, now: seconds(iso), names, routes })[0].rows.find((r) => r.terminal === 'Hirzenbach');
+  assert.equal(row('2026-12-30T10:03:00+0100').next.text, '2'); // 10:05, exactly the 2 minute walk
+  assert.equal(row('2026-12-30T10:03:00+0100').next.leaveNow, true);
+  assert.equal(row('2026-12-30T10:03:01+0100').next.text, '8'); // now the 10:12
+  assert.equal(row('2026-12-30T10:03:01+0100').tooSoon.text, '1');
+});
+
+test('the top of the Polybahn is not offered to someone at the bottom', () => {
+  const at = (to, category, number, m) => ({ category, number, to, stop: { departure: `2026-12-30T10:${m}:00+0100`, delay: null } });
+  const boards = { 8503499: [at('Zürich Polyterrasse', 'FUN', '24', '05')], 8503500: [at('Zürich Central (Polybahn)', 'FUN', '24', '05')] };
+  const candidates = load('fixtures/locations-zaehringerplatz.json').stations.map((s) => ({ ...s, response: { stationboard: boards[s.id] || [at('Zürich, Test ' + s.id, 'T', '4', '10')] } }));
+  const got = selectStops(candidates, { now: seconds('2026-12-30T10:02:30+0100'), names }).map((s) => shortName(s.name, names));
+  assert.deepEqual(got, ['Polybahn', 'Central', 'ETH/Unispital']);
+});
+
+test('vehicle position along a real tram 15', () => {
+  const trip = load('fixtures/trip-tram-15.json').trips[0], where = (t) => locate(trip, '8588078', seconds(`2026-12-30T${t}+0100`), names);
+  assert.equal(where('10:06:30').text, 'Waiting at Bucheggplatz, about to leave');
+  assert.deepEqual([where('10:12:30').text, where('10:12:30').stopsBefore], ['At Ottikerstrasse', 3]);
+  assert.deepEqual([where('10:15:30').text, where('10:15:30').progress, where('10:15:30').stopsBefore], ['Between Haldenegg and Central', 0.5, 0]);
+  assert.equal(where('10:16:20').text, 'At your stop');
+  assert.equal(where('10:17:00').state, 'gone');
+});

@@ -1,0 +1,260 @@
+{
+ "layout": {
+  "columns": 1,
+  "rowHeight": 66,
+  "size": "large",
+  "scrolls": false
+ },
+ "board": [
+  {
+   "name": "Goldauerstrasse",
+   "walk": 2,
+   "rows": [
+    {
+     "terminal": "Rigiblick",
+     "lines": [
+      "23"
+     ],
+     "type": "funicular",
+     "next": {
+      "line": "23",
+      "text": "4",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "23",
+       "text": "10",
+       "late": 0
+      },
+      {
+       "line": "23",
+       "text": "16",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Seilbahn Rigiblick",
+     "lines": [
+      "23"
+     ],
+     "type": "funicular",
+     "next": {
+      "line": "23",
+      "text": "6",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": {
+      "line": "23",
+      "text": "now"
+     },
+     "then": [
+      {
+       "line": "23",
+       "text": "12",
+       "late": 0
+      },
+      {
+       "line": "23",
+       "text": "18",
+       "late": 0
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "name": "Hadlaubstrasse",
+   "walk": 2,
+   "rows": [],
+   "note": {
+    "lines": [
+     "23"
+    ],
+    "text": "Same funicular, closer at Goldauerstrasse"
+   }
+  },
+  {
+   "name": "Seilbahn Rigiblick",
+   "walk": 3,
+   "rows": [
+    {
+     "terminal": "Heuried",
+     "lines": [
+      "9"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "9",
+      "text": "10",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "9",
+       "text": "18",
+       "late": 0
+      },
+      {
+       "line": "9",
+       "text": "25",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Hirzenbach",
+     "lines": [
+      "9"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "9",
+      "text": "5",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "9",
+       "text": "13",
+       "late": 0
+      },
+      {
+       "line": "9",
+       "text": "20",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Bahnhofplatz/HB",
+     "lines": [
+      "10"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "10",
+      "text": "8",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": {
+      "line": "10",
+      "text": "2"
+     },
+     "then": [
+      {
+       "line": "10",
+       "text": "16",
+       "late": 1
+      },
+      {
+       "line": "10",
+       "text": "23",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Flughafen",
+     "lines": [
+      "10"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "10",
+      "text": "7",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": {
+      "line": "10",
+      "text": "now"
+     },
+     "then": [
+      {
+       "line": "10",
+       "text": "15",
+       "late": 0
+      },
+      {
+       "line": "10",
+       "text": "22",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Triemliplatz",
+     "lines": [
+      "33"
+     ],
+     "type": "bus",
+     "next": {
+      "line": "33",
+      "text": "3",
+      "late": 2,
+      "leaveNow": true,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "33",
+       "text": "9",
+       "late": 0
+      },
+      {
+       "line": "33",
+       "text": "16",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Hegibachplatz",
+     "lines": [
+      "33"
+     ],
+     "type": "bus",
+     "next": {
+      "line": "33",
+      "text": "3",
+      "late": 0,
+      "leaveNow": true,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "33",
+       "text": "11",
+       "late": 1
+      },
+      {
+       "line": "33",
+       "text": "18",
+       "late": 0
+      }
+     ]
+    }
+   ],
+   "note": null
+  }
+ ]
+}

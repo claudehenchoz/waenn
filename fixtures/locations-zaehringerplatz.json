@@ -1,0 +1,64 @@
+{
+ "stations": [
+  {
+   "id": "8503499",
+   "name": "Zürich Central (Polybahn)",
+   "distance": 106,
+   "icon": "cableway"
+  },
+  {
+   "id": "8503500",
+   "name": "Zürich Polyterrasse",
+   "distance": 131,
+   "icon": "cableway"
+  },
+  {
+   "id": "8588078",
+   "name": "Zürich, Central",
+   "distance": 133,
+   "icon": "tram"
+  },
+  {
+   "id": "8591123",
+   "name": "Zürich, ETH/Universitätsspital",
+   "distance": 269,
+   "icon": "tram"
+  },
+  {
+   "id": "8591327",
+   "name": "Zürich, Rudolf-Brun-Brücke",
+   "distance": 285,
+   "icon": "tram"
+  },
+  {
+   "id": "8587349",
+   "name": "Zürich, Bahnhofquai/HB",
+   "distance": 313,
+   "icon": "tram"
+  },
+  {
+   "id": "8530822",
+   "name": "Zürich Limmatquai",
+   "distance": 384,
+   "icon": null
+  },
+  {
+   "id": "8591287",
+   "name": "Zürich, Neumarkt",
+   "distance": 394,
+   "icon": "tram"
+  },
+  {
+   "id": "8591174",
+   "name": "Zürich, Haldenegg",
+   "distance": 409,
+   "icon": "tram"
+  },
+  {
+   "id": "8503446",
+   "name": "Zürich Landesmuseum (See)",
+   "distance": 435,
+   "icon": null
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+// The board's rules, in plain JavaScript with no dependencies. docs/SPEC.md explains each one.
+// Port this to your stack, or import it as it is. `node --test` checks it against real departures.
+
+export const TYPE = { T: 'tram', B: 'bus', FUN: 'funicular', BAT: 'boat' };
+const RANK = { tram: 0, bus: 2, funicular: 3, boat: 4 }; // merged rows rank 1: after trams, before buses
+const NOUN = { tram: 'trams', bus: 'buses', funicular: 'funicular', boat: 'boats' };
+
+export const LEAVE_NOW_SECONDS = 60;
+export const CLOCK_AFTER_SECONDS = 3600;
+export const LOOK_AHEAD_SECONDS = 10 * 3600;
+export const ONE_COLUMN_MAX_ROWS = 9;
+
+/** Straight-line metres to minutes on foot. 1.3 allows for corners, 75 m a minute is an unhurried walk. */
+export const walkMinutes = (metres, pace = 1) => Math.max(1, Math.ceil(((metres * 1.3) / 75) * pace));
+
+/** The API writes +0100 without a colon, which Safari's Date.parse rejects. */
+export const seconds = (iso) => Date.parse(iso.replace(/([+-]\d\d)(\d\d)$/, '$1:$2')) / 1000;
+
+export const clock = (s) => new Intl.DateTimeFormat('de-CH', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Zurich' }).format(s * 1000);
+
+/** API name to the short name on screen. */
+export function shortName(raw, names) {
+  if (names[raw]) return names[raw];
+  const s = raw.replace(' (See)', '').replace(/ ZH(?=,|$)/, '');
+  let m;
+  if ((m = s.match(/^Zürich (.+), Bahnhof$/))) return 'Bahnhof ' + m[1];
+  if ((m = s.match(/^Zürich,? ?(.+)$/))) return m[1];
+  return s.replace(', ', ' ');
+}
+
+/** One stationboard response to a flat list of departures, delay included. */
+export function departures(response, names) {
+  return response.stationboard.filter((j) => TYPE[j.category]).map((j) => {
+    const planned = seconds(j.stop.departure);
+    const stops = (j.passList || []).map((p) => p.station.name);
+    // A boat that ends where it starts is a round trip: name it after the stop in the middle.
+    const loop = stops.length > 2 && stops[0] === stops.at(-1);
+    return {
+      line: j.number, type: TYPE[j.category], trip: j.trip?.id ?? null,
+      terminal: loop ? shortName(stops[Math.floor(stops.length / 2)], names) + ' round trip' : shortName(j.to, names),
+      planned, late: j.stop.delay || 0, live: j.stop.delay !== null, at: planned + (j.stop.delay || 0) * 60,
+    };
+  });
+}
+
+const label = (d, now) => (d.at - now >= CLOCK_AFTER_SECONDS ? clock(d.at) : String(Math.floor((d.at - now) / 60)));
+
+/** Lines sharing a terminal at one stop become one row. Null when nothing can be reached. */
+function toRow(terminal, list, walk, now) {
+  const ahead = list.filter((d) => d.at > now && d.at - now < LOOK_AHEAD_SECONDS).sort((a, b) => a.at - b.at);
+  const ok = ahead.filter((d) => d.at - now >= walk * 60);
+  const missed = ahead.filter((d) => d.at - now < walk * 60).at(-1); // only the closest miss is shown
+  if (!ok.length) return null;
+  const [next, ...rest] = ok;
+  const show = (d) => ({ line: d.line, text: label(d, now), late: d.late });
+  const lines = [next.line, ...new Set(ahead.map((d) => d.line).filter((l) => l !== next.line))]; // next one on top
+  return {
+    terminal, lines, type: next.type,
+    next: { ...show(next), leaveNow: next.at - now - walk * 60 < LEAVE_NOW_SECONDS, trip: next.trip },
+    tooSoon: missed ? { line: missed.line, text: missed.at - now < 60 ? 'now' : label(missed, now) } : null,
+    then: rest.slice(0, 2).map(show),
+  };
+}
+
+/** Fixed order, so a line is always in the same place: never sort rows by time. */
+function arrange(rows, routes) {
+  const num = (r) => Math.min(...r.lines.map(Number));
+  const rank = (r) => (r.lines.length > 1 ? 1 : RANK[r.type]);
+  const byLine = (a, b) => rank(a) - rank(b) || (a.type === 'boat' ? 0 : num(a) - num(b));
+  const single = new Map(), left = [], pairs = [];
+  for (const r of rows) (r.lines.length > 1 || r.type === 'boat' ? left : single.get(r.lines[0]) || single.set(r.lines[0], []).get(r.lines[0])).push(r);
+  for (const [line, rs] of single) {
+    const route = routes[line] || [], place = (r) => { const i = route.indexOf(r.terminal); return i < 0 ? 1e3 : i; };
+    rs.sort((a, b) => place(a) - place(b));
+    while (rs.length > 1) pairs.push(rs.splice(0, 2)); // the line's two directions, side by side
+    left.push(...rs);
+  }
+  left.sort(byLine);
+  while (left.length) pairs.push(left.splice(0, 2));
+  const last = (p) => (p.some((r) => r.lines.length > 1) ? 1 : 0);
+  return pairs.sort((a, b) => last(a) - last(b) || byLine(a[0], b[0])).flat();
+}
+
+/**
+ * stops: closest first, [{ name, walk, response }]. now: epoch seconds.
+ * A line and terminal appear once, at the closest stop that has them. Further stops get a one-line note instead.
+ */
+export function buildBoard({ stops, now, names, routes }) {
+  const seen = new Map();
+  return stops.map(({ name, walk, response }) => {
+    const own = new Map(), repeats = new Map();
+    for (const d of departures(response, names)) {
+      const key = d.line + '>' + d.terminal, first = seen.get(key) ?? seen.set(key, name).get(key);
+      if (first !== name) { repeats.set(d.line, { at: first, type: d.type }); continue; }
+      (own.get(d.terminal) || own.set(d.terminal, []).get(d.terminal)).push(d);
+    }
+    const rows = arrange([...own].map(([t, list]) => toRow(t, list, walk, now)).filter(Boolean), routes);
+    for (const r of rows) r.lines.forEach((l) => repeats.delete(l));
+    const at = [...new Set([...repeats.values()].map((r) => r.at))].join(' and '), types = [...new Set([...repeats.values()].map((r) => r.type))];
+    const lines = [...repeats.keys()].sort((a, b) => a - b);
+    const note = lines.length ? { lines, text: rows.length ? `closer at ${at}` : `Same ${types.length === 1 ? NOUN[types[0]] : 'lines'}, closer at ${at}` } : null;
+    return { name, walk, rows, note };
+  });
+}
+
+/** Everything fits on one screen: rows shrink to suit. height is the viewport in CSS px. */
+export function layout(board, height) {
+  const rowCount = board.reduce((n, s) => n + s.rows.length, 0), columns = rowCount <= ONE_COLUMN_MAX_ROWS ? 1 : 2;
+  const lines = board.reduce((n, s) => n + Math.ceil(s.rows.length / columns), 0);
+  const strips = board.filter((s) => s.note && (columns === 1 || s.rows.length % 2 === 0)).length; // otherwise the note fills the empty half
+  const fit = Math.floor((height - 134 - 33 * board.length - 42 * strips) / lines);
+  const rowHeight = Math.max(44, Math.min(columns === 2 ? 80 : 66, fit));
+  return { columns, rowHeight, size: columns === 1 ? 'large' : rowHeight < 56 ? 'dense' : 'roomy', scrolls: fit < 44 };
+}
+
+/**
+ * candidates: /v1/locations?type=station results, closest first, each with its stationboard response.
+ * Straight-line distance alone would offer the top of the Polybahn to someone standing at the bottom.
+ */
+export function selectStops(candidates, { now, names, count = 3, skipIfNothingNew = false }) {
+  const chosen = [], shown = new Set();
+  for (const c of candidates) {
+    if (chosen.length === count) break;
+    if (!c.id || !['tram', 'bus', 'cableway', 'ship'].includes(c.icon)) continue; // null icon: nothing running this season
+    const list = departures(c.response, names).filter((d) => d.at > now);
+    if (!list.some((d) => d.at - now < 3600)) continue;
+    const leadsBack = (d) => d.type === 'funicular' && chosen.some((s) => shortName(s.name, names) === d.terminal || s.name === d.terminal);
+    const onChosenLine = (d) => d.type === 'funicular' && [...shown].some((k) => k.startsWith(d.line + '>'));
+    if (list.every((d) => onChosenLine(d) && leadsBack(d))) continue; // other end of a funicular you are already next to
+    const keys = list.map((d) => d.line + '>' + d.terminal);
+    if (skipIfNothingNew && keys.every((k) => shown.has(k))) continue;
+    keys.forEach((k) => shown.add(k)); chosen.push(c);
+  }
+  return chosen;
+}

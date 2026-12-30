@@ -1,0 +1,1122 @@
+{
+ "place": "Stadthausquai",
+ "you": [47.3671, 8.5418],
+ "now": "2026-12-30T10:02:30+0100",
+ "stops": [
+  {
+   "id": "8591105",
+   "name": "Bürkliplatz",
+   "metres": 98,
+   "walk": 2,
+   "response": {
+    "stationboard": [
+     {
+      "category": "T",
+      "number": "2",
+      "to": "Schlieren, Geissweid",
+      "stop": {
+       "departure": "2026-12-30T09:58:00+0100",
+       "delay": 1
+      }
+     },
+     {
+      "category": "T",
+      "number": "2",
+      "to": "Zürich, Klusplatz",
+      "stop": {
+       "departure": "2026-12-30T10:00:00+0100",
+       "delay": 1
+      }
+     },
+     {
+      "category": "T",
+      "number": "5",
+      "to": "Zürich, Laubegg",
+      "stop": {
+       "departure": "2026-12-30T10:00:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich Tiefenbrunnen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:01:00+0100",
+       "delay": 2
+      }
+     },
+     {
+      "category": "T",
+      "number": "8",
+      "to": "Zürich, Kirche Fluntern",
+      "stop": {
+       "departure": "2026-12-30T10:02:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Heuried",
+      "stop": {
+       "departure": "2026-12-30T10:02:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Hirzenbach",
+      "stop": {
+       "departure": "2026-12-30T10:05:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich, Auzelg",
+      "stop": {
+       "departure": "2026-12-30T10:05:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "2",
+      "to": "Schlieren, Geissweid",
+      "stop": {
+       "departure": "2026-12-30T10:06:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "165",
+      "to": "Kilchberg ZH, Lindt & Sprüngli",
+      "stop": {
+       "departure": "2026-12-30T10:06:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "8",
+      "to": "Zürich, Hardturm",
+      "stop": {
+       "departure": "2026-12-30T10:07:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "2",
+      "to": "Zürich, Klusplatz",
+      "stop": {
+       "departure": "2026-12-30T10:08:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "5",
+      "to": "Zürich, Laubegg",
+      "stop": {
+       "departure": "2026-12-30T10:08:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "8",
+      "to": "Zürich, Kirche Fluntern",
+      "stop": {
+       "departure": "2026-12-30T10:09:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Heuried",
+      "stop": {
+       "departure": "2026-12-30T10:09:00+0100",
+       "delay": 1
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich Tiefenbrunnen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:09:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Hirzenbach",
+      "stop": {
+       "departure": "2026-12-30T10:12:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich, Auzelg",
+      "stop": {
+       "departure": "2026-12-30T10:12:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "2",
+      "to": "Schlieren, Geissweid",
+      "stop": {
+       "departure": "2026-12-30T10:13:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "5",
+      "to": "Zürich Stadelhofen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:14:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "2",
+      "to": "Zürich, Klusplatz",
+      "stop": {
+       "departure": "2026-12-30T10:15:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "8",
+      "to": "Zürich, Hardturm",
+      "stop": {
+       "departure": "2026-12-30T10:15:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich Tiefenbrunnen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:16:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "8",
+      "to": "Zürich, Kirche Fluntern",
+      "stop": {
+       "departure": "2026-12-30T10:17:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Hirzenbach",
+      "stop": {
+       "departure": "2026-12-30T10:20:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich, Auzelg",
+      "stop": {
+       "departure": "2026-12-30T10:20:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "2",
+      "to": "Schlieren, Geissweid",
+      "stop": {
+       "departure": "2026-12-30T10:21:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "5",
+      "to": "Zürich Stadelhofen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:21:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "165",
+      "to": "Kilchberg ZH, Lindt & Sprüngli",
+      "stop": {
+       "departure": "2026-12-30T10:21:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "8",
+      "to": "Zürich, Hardturm",
+      "stop": {
+       "departure": "2026-12-30T10:22:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "5",
+      "to": "Zürich, Laubegg",
+      "stop": {
+       "departure": "2026-12-30T10:23:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "8",
+      "to": "Zürich, Kirche Fluntern",
+      "stop": {
+       "departure": "2026-12-30T10:24:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Heuried",
+      "stop": {
+       "departure": "2026-12-30T10:24:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich Tiefenbrunnen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:24:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Hirzenbach",
+      "stop": {
+       "departure": "2026-12-30T10:27:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich, Auzelg",
+      "stop": {
+       "departure": "2026-12-30T10:27:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "2",
+      "to": "Schlieren, Geissweid",
+      "stop": {
+       "departure": "2026-12-30T10:28:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "5",
+      "to": "Zürich Stadelhofen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:29:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "161",
+      "to": "Kilchberg ZH, Neuweid",
+      "stop": {
+       "departure": "2026-12-30T10:29:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "2",
+      "to": "Zürich, Klusplatz",
+      "stop": {
+       "departure": "2026-12-30T10:30:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "5",
+      "to": "Zürich, Laubegg",
+      "stop": {
+       "departure": "2026-12-30T10:30:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "8",
+      "to": "Zürich, Hardturm",
+      "stop": {
+       "departure": "2026-12-30T10:30:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich Tiefenbrunnen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:31:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "8",
+      "to": "Zürich, Kirche Fluntern",
+      "stop": {
+       "departure": "2026-12-30T10:32:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Heuried",
+      "stop": {
+       "departure": "2026-12-30T10:32:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Hirzenbach",
+      "stop": {
+       "departure": "2026-12-30T10:35:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich, Auzelg",
+      "stop": {
+       "departure": "2026-12-30T10:35:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "2",
+      "to": "Schlieren, Geissweid",
+      "stop": {
+       "departure": "2026-12-30T10:36:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "5",
+      "to": "Zürich Stadelhofen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:36:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "165",
+      "to": "Kilchberg ZH, Lindt & Sprüngli",
+      "stop": {
+       "departure": "2026-12-30T10:36:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "8",
+      "to": "Zürich, Hardturm",
+      "stop": {
+       "departure": "2026-12-30T10:37:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "2",
+      "to": "Zürich, Klusplatz",
+      "stop": {
+       "departure": "2026-12-30T10:38:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "5",
+      "to": "Zürich, Laubegg",
+      "stop": {
+       "departure": "2026-12-30T10:38:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "8",
+      "to": "Zürich, Kirche Fluntern",
+      "stop": {
+       "departure": "2026-12-30T10:39:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Heuried",
+      "stop": {
+       "departure": "2026-12-30T10:39:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich Tiefenbrunnen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:39:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Hirzenbach",
+      "stop": {
+       "departure": "2026-12-30T10:42:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich, Auzelg",
+      "stop": {
+       "departure": "2026-12-30T10:42:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "2",
+      "to": "Schlieren, Geissweid",
+      "stop": {
+       "departure": "2026-12-30T10:43:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "2",
+      "to": "Zürich, Klusplatz",
+      "stop": {
+       "departure": "2026-12-30T10:45:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "5",
+      "to": "Zürich, Laubegg",
+      "stop": {
+       "departure": "2026-12-30T10:45:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "8",
+      "to": "Zürich, Hardturm",
+      "stop": {
+       "departure": "2026-12-30T10:45:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich Tiefenbrunnen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:46:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "8",
+      "to": "Zürich, Kirche Fluntern",
+      "stop": {
+       "departure": "2026-12-30T10:47:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Heuried",
+      "stop": {
+       "departure": "2026-12-30T10:47:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich, Auzelg",
+      "stop": {
+       "departure": "2026-12-30T10:50:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "5",
+      "to": "Zürich Stadelhofen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:51:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "165",
+      "to": "Kilchberg ZH, Lindt & Sprüngli",
+      "stop": {
+       "departure": "2026-12-30T10:51:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "8",
+      "to": "Zürich, Hardturm",
+      "stop": {
+       "departure": "2026-12-30T10:52:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "2",
+      "to": "Zürich, Klusplatz",
+      "stop": {
+       "departure": "2026-12-30T10:53:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Heuried",
+      "stop": {
+       "departure": "2026-12-30T10:54:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich Tiefenbrunnen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:54:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "161",
+      "to": "Kilchberg ZH, Neuweid",
+      "stop": {
+       "departure": "2026-12-30T10:59:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "161",
+      "to": "Kilchberg ZH, Neuweid",
+      "stop": {
+       "departure": "2026-12-30T11:29:00+0100",
+       "delay": 0
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "8503651",
+   "name": "Bürkliplatz pier",
+   "metres": 171,
+   "walk": 3,
+   "response": {
+    "stationboard": [
+     {
+      "category": "BAT",
+      "number": "3731",
+      "to": "Zürich Bürkliplatz (See)",
+      "stop": {
+       "departure": "2026-12-30T10:30:00+0100",
+       "delay": null
+      },
+      "passList": [
+       {
+        "station": {
+         "name": "Zürich Bürkliplatz (See)"
+        }
+       },
+       {
+        "station": {
+         "name": "Kilchberg ZH (See)"
+        }
+       },
+       {
+        "station": {
+         "name": "Zürich Bürkliplatz (See)"
+        }
+       }
+      ]
+     },
+     {
+      "category": "BAT",
+      "number": "3730",
+      "to": "Horgen (See)",
+      "stop": {
+       "departure": "2026-12-30T11:20:00+0100",
+       "delay": null
+      }
+     },
+     {
+      "category": "BAT",
+      "number": "3731",
+      "to": "Zürich Bürkliplatz (See)",
+      "stop": {
+       "departure": "2026-12-30T11:30:00+0100",
+       "delay": null
+      },
+      "passList": [
+       {
+        "station": {
+         "name": "Zürich Bürkliplatz (See)"
+        }
+       },
+       {
+        "station": {
+         "name": "Kilchberg ZH (See)"
+        }
+       },
+       {
+        "station": {
+         "name": "Zürich Bürkliplatz (See)"
+        }
+       }
+      ]
+     },
+     {
+      "category": "BAT",
+      "number": "3731",
+      "to": "Zürich Bürkliplatz (See)",
+      "stop": {
+       "departure": "2026-12-30T12:30:00+0100",
+       "delay": null
+      },
+      "passList": [
+       {
+        "station": {
+         "name": "Zürich Bürkliplatz (See)"
+        }
+       },
+       {
+        "station": {
+         "name": "Kilchberg ZH (See)"
+        }
+       },
+       {
+        "station": {
+         "name": "Zürich Bürkliplatz (See)"
+        }
+       }
+      ]
+     },
+     {
+      "category": "BAT",
+      "number": "3731",
+      "to": "Zürich Bürkliplatz (See)",
+      "stop": {
+       "departure": "2026-12-30T14:30:00+0100",
+       "delay": null
+      },
+      "passList": [
+       {
+        "station": {
+         "name": "Zürich Bürkliplatz (See)"
+        }
+       },
+       {
+        "station": {
+         "name": "Kilchberg ZH (See)"
+        }
+       },
+       {
+        "station": {
+         "name": "Zürich Bürkliplatz (See)"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "8591093",
+   "name": "Kantonalbank",
+   "metres": 195,
+   "walk": 4,
+   "response": {
+    "stationboard": [
+     {
+      "category": "T",
+      "number": "5",
+      "to": "Zürich, Laubegg",
+      "stop": {
+       "departure": "2026-12-30T10:02:00+0100",
+       "delay": null
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Heuried",
+      "stop": {
+       "departure": "2026-12-30T10:03:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Hirzenbach",
+      "stop": {
+       "departure": "2026-12-30T10:03:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "5",
+      "to": "Zürich Stadelhofen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:05:00+0100",
+       "delay": null
+      }
+     },
+     {
+      "category": "T",
+      "number": "2",
+      "to": "Zürich, Klusplatz",
+      "stop": {
+       "departure": "2026-12-30T10:06:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich, Auzelg",
+      "stop": {
+       "departure": "2026-12-30T10:06:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "2",
+      "to": "Schlieren, Geissweid",
+      "stop": {
+       "departure": "2026-12-30T10:07:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich Tiefenbrunnen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:07:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "5",
+      "to": "Zürich, Laubegg",
+      "stop": {
+       "departure": "2026-12-30T10:09:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Heuried",
+      "stop": {
+       "departure": "2026-12-30T10:11:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Hirzenbach",
+      "stop": {
+       "departure": "2026-12-30T10:11:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "5",
+      "to": "Zürich Stadelhofen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:12:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "2",
+      "to": "Zürich, Klusplatz",
+      "stop": {
+       "departure": "2026-12-30T10:13:00+0100",
+       "delay": 2
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich, Auzelg",
+      "stop": {
+       "departure": "2026-12-30T10:14:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich Tiefenbrunnen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:14:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "2",
+      "to": "Schlieren, Geissweid",
+      "stop": {
+       "departure": "2026-12-30T10:15:00+0100",
+       "delay": 1
+      }
+     },
+     {
+      "category": "T",
+      "number": "5",
+      "to": "Zürich, Laubegg",
+      "stop": {
+       "departure": "2026-12-30T10:17:00+0100",
+       "delay": 1
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Hirzenbach",
+      "stop": {
+       "departure": "2026-12-30T10:18:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "5",
+      "to": "Zürich Stadelhofen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:20:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich, Auzelg",
+      "stop": {
+       "departure": "2026-12-30T10:21:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "2",
+      "to": "Schlieren, Geissweid",
+      "stop": {
+       "departure": "2026-12-30T10:22:00+0100",
+       "delay": 1
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich Tiefenbrunnen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:22:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "5",
+      "to": "Zürich, Laubegg",
+      "stop": {
+       "departure": "2026-12-30T10:24:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Heuried",
+      "stop": {
+       "departure": "2026-12-30T10:26:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Hirzenbach",
+      "stop": {
+       "departure": "2026-12-30T10:26:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "5",
+      "to": "Zürich Stadelhofen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:27:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "2",
+      "to": "Zürich, Klusplatz",
+      "stop": {
+       "departure": "2026-12-30T10:28:00+0100",
+       "delay": 1
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich, Auzelg",
+      "stop": {
+       "departure": "2026-12-30T10:29:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "11",
+      "to": "Zürich Tiefenbrunnen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:29:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "2",
+      "to": "Schlieren, Geissweid",
+      "stop": {
+       "departure": "2026-12-30T10:30:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "5",
+      "to": "Zürich, Laubegg",
+      "stop": {
+       "departure": "2026-12-30T10:32:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Heuried",
+      "stop": {
+       "departure": "2026-12-30T10:33:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Hirzenbach",
+      "stop": {
+       "departure": "2026-12-30T10:33:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "5",
+      "to": "Zürich Stadelhofen, Bahnhof",
+      "stop": {
+       "departure": "2026-12-30T10:35:00+0100",
+       "delay": 0
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

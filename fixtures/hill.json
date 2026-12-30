@@ -1,0 +1,397 @@
+{
+ "place": "Rigistrasse",
+ "you": [47.3868, 8.5498],
+ "now": "2026-12-30T10:02:30+0100",
+ "stops": [
+  {
+   "id": "8591164",
+   "name": "Goldauerstrasse",
+   "metres": 71,
+   "walk": 2,
+   "response": {
+    "stationboard": [
+     {
+      "category": "FUN",
+      "number": "23",
+      "to": "Zürich, Rigiblick",
+      "stop": {
+       "departure": "2026-12-30T10:01:00+0100",
+       "delay": null
+      }
+     },
+     {
+      "category": "FUN",
+      "number": "23",
+      "to": "Zürich, Seilbahn Rigiblick",
+      "stop": {
+       "departure": "2026-12-30T10:03:00+0100",
+       "delay": null
+      }
+     },
+     {
+      "category": "FUN",
+      "number": "23",
+      "to": "Zürich, Rigiblick",
+      "stop": {
+       "departure": "2026-12-30T10:07:00+0100",
+       "delay": null
+      }
+     },
+     {
+      "category": "FUN",
+      "number": "23",
+      "to": "Zürich, Seilbahn Rigiblick",
+      "stop": {
+       "departure": "2026-12-30T10:09:00+0100",
+       "delay": null
+      }
+     },
+     {
+      "category": "FUN",
+      "number": "23",
+      "to": "Zürich, Rigiblick",
+      "stop": {
+       "departure": "2026-12-30T10:13:00+0100",
+       "delay": null
+      }
+     },
+     {
+      "category": "FUN",
+      "number": "23",
+      "to": "Zürich, Seilbahn Rigiblick",
+      "stop": {
+       "departure": "2026-12-30T10:15:00+0100",
+       "delay": null
+      }
+     },
+     {
+      "category": "FUN",
+      "number": "23",
+      "to": "Zürich, Rigiblick",
+      "stop": {
+       "departure": "2026-12-30T10:19:00+0100",
+       "delay": null
+      }
+     },
+     {
+      "category": "FUN",
+      "number": "23",
+      "to": "Zürich, Seilbahn Rigiblick",
+      "stop": {
+       "departure": "2026-12-30T10:21:00+0100",
+       "delay": null
+      }
+     },
+     {
+      "category": "FUN",
+      "number": "23",
+      "to": "Zürich, Rigiblick",
+      "stop": {
+       "departure": "2026-12-30T10:25:00+0100",
+       "delay": null
+      }
+     },
+     {
+      "category": "FUN",
+      "number": "23",
+      "to": "Zürich, Seilbahn Rigiblick",
+      "stop": {
+       "departure": "2026-12-30T10:27:00+0100",
+       "delay": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "8591171",
+   "name": "Hadlaubstrasse",
+   "metres": 115,
+   "walk": 2,
+   "response": {
+    "stationboard": [
+     {
+      "category": "FUN",
+      "number": "23",
+      "to": "Zürich, Rigiblick",
+      "stop": {
+       "departure": "2026-12-30T10:02:00+0100",
+       "delay": null
+      }
+     },
+     {
+      "category": "FUN",
+      "number": "23",
+      "to": "Zürich, Seilbahn Rigiblick",
+      "stop": {
+       "departure": "2026-12-30T10:02:00+0100",
+       "delay": null
+      }
+     },
+     {
+      "category": "FUN",
+      "number": "23",
+      "to": "Zürich, Rigiblick",
+      "stop": {
+       "departure": "2026-12-30T10:08:00+0100",
+       "delay": null
+      }
+     },
+     {
+      "category": "FUN",
+      "number": "23",
+      "to": "Zürich, Seilbahn Rigiblick",
+      "stop": {
+       "departure": "2026-12-30T10:08:00+0100",
+       "delay": null
+      }
+     },
+     {
+      "category": "FUN",
+      "number": "23",
+      "to": "Zürich, Rigiblick",
+      "stop": {
+       "departure": "2026-12-30T10:14:00+0100",
+       "delay": null
+      }
+     },
+     {
+      "category": "FUN",
+      "number": "23",
+      "to": "Zürich, Seilbahn Rigiblick",
+      "stop": {
+       "departure": "2026-12-30T10:14:00+0100",
+       "delay": null
+      }
+     },
+     {
+      "category": "FUN",
+      "number": "23",
+      "to": "Zürich, Rigiblick",
+      "stop": {
+       "departure": "2026-12-30T10:20:00+0100",
+       "delay": null
+      }
+     },
+     {
+      "category": "FUN",
+      "number": "23",
+      "to": "Zürich, Seilbahn Rigiblick",
+      "stop": {
+       "departure": "2026-12-30T10:20:00+0100",
+       "delay": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "8591362",
+   "name": "Seilbahn Rigiblick",
+   "metres": 146,
+   "walk": 3,
+   "response": {
+    "stationboard": [
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Heuried",
+      "stop": {
+       "departure": "2026-12-30T09:58:00+0100",
+       "delay": 1
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Hirzenbach",
+      "stop": {
+       "departure": "2026-12-30T10:01:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "10",
+      "to": "Zürich, Bahnhofplatz/HB",
+      "stop": {
+       "departure": "2026-12-30T10:03:00+0100",
+       "delay": 2
+      }
+     },
+     {
+      "category": "T",
+      "number": "10",
+      "to": "Zürich Flughafen, Fracht",
+      "stop": {
+       "departure": "2026-12-30T10:03:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "33",
+      "to": "Zürich, Triemliplatz",
+      "stop": {
+       "departure": "2026-12-30T10:04:00+0100",
+       "delay": 2
+      }
+     },
+     {
+      "category": "B",
+      "number": "33",
+      "to": "Zürich, Hegibachplatz",
+      "stop": {
+       "departure": "2026-12-30T10:06:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Hirzenbach",
+      "stop": {
+       "departure": "2026-12-30T10:08:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "10",
+      "to": "Zürich Flughafen, Fracht",
+      "stop": {
+       "departure": "2026-12-30T10:10:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "10",
+      "to": "Zürich, Bahnhofplatz/HB",
+      "stop": {
+       "departure": "2026-12-30T10:11:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "33",
+      "to": "Zürich, Triemliplatz",
+      "stop": {
+       "departure": "2026-12-30T10:12:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Heuried",
+      "stop": {
+       "departure": "2026-12-30T10:13:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "33",
+      "to": "Zürich, Hegibachplatz",
+      "stop": {
+       "departure": "2026-12-30T10:13:00+0100",
+       "delay": 1
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Hirzenbach",
+      "stop": {
+       "departure": "2026-12-30T10:16:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "10",
+      "to": "Zürich, Bahnhofplatz/HB",
+      "stop": {
+       "departure": "2026-12-30T10:18:00+0100",
+       "delay": 1
+      }
+     },
+     {
+      "category": "T",
+      "number": "10",
+      "to": "Zürich Flughafen, Fracht",
+      "stop": {
+       "departure": "2026-12-30T10:18:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "33",
+      "to": "Zürich, Triemliplatz",
+      "stop": {
+       "departure": "2026-12-30T10:19:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Heuried",
+      "stop": {
+       "departure": "2026-12-30T10:21:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "B",
+      "number": "33",
+      "to": "Zürich, Hegibachplatz",
+      "stop": {
+       "departure": "2026-12-30T10:21:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Hirzenbach",
+      "stop": {
+       "departure": "2026-12-30T10:23:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "10",
+      "to": "Zürich Flughafen, Fracht",
+      "stop": {
+       "departure": "2026-12-30T10:25:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "10",
+      "to": "Zürich, Bahnhofplatz/HB",
+      "stop": {
+       "departure": "2026-12-30T10:26:00+0100",
+       "delay": 0
+      }
+     },
+     {
+      "category": "T",
+      "number": "9",
+      "to": "Zürich, Heuried",
+      "stop": {
+       "departure": "2026-12-30T10:28:00+0100",
+       "delay": 0
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

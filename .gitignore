@@ -1,0 +1,12 @@
+.gradle/
+.kotlin/
+build/
+dist/
+local.properties
+.idea/
+*.iml
+
+# The signing key. Never commit it.
+keystore/
+keystore.properties
+*.jks

@@ -1,0 +1,727 @@
+{
+ "layout": {
+  "columns": 2,
+  "rowHeight": 47,
+  "size": "dense",
+  "scrolls": false
+ },
+ "board": [
+  {
+   "name": "Polybahn",
+   "walk": 2,
+   "rows": [
+    {
+     "terminal": "Polyterrasse (ETH)",
+     "lines": [
+      "24"
+     ],
+     "type": "funicular",
+     "next": {
+      "line": "24",
+      "text": "2",
+      "late": 0,
+      "leaveNow": true,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "24",
+       "text": "7",
+       "late": 0
+      },
+      {
+       "line": "24",
+       "text": "12",
+       "late": 0
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "name": "Central",
+   "walk": 3,
+   "rows": [
+    {
+     "terminal": "Albisrieden",
+     "lines": [
+      "3"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "3",
+      "text": "4",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "3",
+       "text": "11",
+       "late": 0
+      },
+      {
+       "line": "3",
+       "text": "19",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Klusplatz",
+     "lines": [
+      "3"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "3",
+      "text": "9",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": {
+      "line": "3",
+      "text": "2"
+     },
+     "then": [
+      {
+       "line": "3",
+       "text": "16",
+       "late": 0
+      },
+      {
+       "line": "3",
+       "text": "24",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Altstetten Nord",
+     "lines": [
+      "4"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "4",
+      "text": "4",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "4",
+       "text": "11",
+       "late": 0
+      },
+      {
+       "line": "4",
+       "text": "19",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Rehalp",
+     "lines": [
+      "4"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "4",
+      "text": "4",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "4",
+       "text": "11",
+       "late": 0
+      },
+      {
+       "line": "4",
+       "text": "19",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Zoo",
+     "lines": [
+      "6"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "6",
+      "text": "4",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "6",
+       "text": "19",
+       "late": 0
+      },
+      {
+       "line": "6",
+       "text": "34",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Flughafen",
+     "lines": [
+      "10"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "10",
+      "text": "8",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": {
+      "line": "10",
+      "text": "now"
+     },
+     "then": [
+      {
+       "line": "10",
+       "text": "15",
+       "late": 0
+      },
+      {
+       "line": "10",
+       "text": "23",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Wollishoferplatz",
+     "lines": [
+      "7"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "7",
+      "text": "10",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": {
+      "line": "7",
+      "text": "2"
+     },
+     "then": [
+      {
+       "line": "7",
+       "text": "17",
+       "late": 0
+      },
+      {
+       "line": "7",
+       "text": "32",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Stettbach",
+     "lines": [
+      "7"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "7",
+      "text": "5",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "7",
+       "text": "13",
+       "late": 0
+      },
+      {
+       "line": "7",
+       "text": "20",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Bucheggplatz",
+     "lines": [
+      "15"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "15",
+      "text": "16",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": {
+      "line": "15",
+      "text": "1"
+     },
+     "then": [
+      {
+       "line": "15",
+       "text": "23",
+       "late": 0
+      },
+      {
+       "line": "15",
+       "text": "31",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Tiefenbrunnen",
+     "lines": [
+      "15"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "15",
+      "text": "7",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "15",
+       "text": "14",
+       "late": 0
+      },
+      {
+       "line": "15",
+       "text": "22",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Hermetschloo",
+     "lines": [
+      "31"
+     ],
+     "type": "bus",
+     "next": {
+      "line": "31",
+      "text": "14",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": {
+      "line": "31",
+      "text": "1"
+     },
+     "then": [
+      {
+       "line": "31",
+       "text": "22",
+       "late": 0
+      },
+      {
+       "line": "31",
+       "text": "29",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Kienastenwies",
+     "lines": [
+      "31"
+     ],
+     "type": "bus",
+     "next": {
+      "line": "31",
+      "text": "5",
+      "late": 2,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "31",
+       "text": "11",
+       "late": 0
+      },
+      {
+       "line": "31",
+       "text": "18",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Bahnhofplatz/HB",
+     "lines": [
+      "6",
+      "10"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "6",
+      "text": "6",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": {
+      "line": "10",
+      "text": "1"
+     },
+     "then": [
+      {
+       "line": "10",
+       "text": "9",
+       "late": 1
+      },
+      {
+       "line": "10",
+       "text": "15",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Bahnhofquai/HB",
+     "lines": [
+      "46"
+     ],
+     "type": "bus",
+     "next": {
+      "line": "46",
+      "text": "9",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": {
+      "line": "46",
+      "text": "1"
+     },
+     "then": [
+      {
+       "line": "46",
+       "text": "16",
+       "late": 0
+      },
+      {
+       "line": "46",
+       "text": "24",
+       "late": 0
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "name": "Bahnhofquai/HB",
+   "walk": 6,
+   "rows": [
+    {
+     "terminal": "Auzelg",
+     "lines": [
+      "11"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "11",
+      "text": "10",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": {
+      "line": "11",
+      "text": "3"
+     },
+     "then": [
+      {
+       "line": "11",
+       "text": "18",
+       "late": 0
+      },
+      {
+       "line": "11",
+       "text": "25",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Tiefenbrunnen",
+     "lines": [
+      "11"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "11",
+      "text": "12",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": {
+      "line": "11",
+      "text": "5"
+     },
+     "then": [
+      {
+       "line": "11",
+       "text": "20",
+       "late": 0
+      },
+      {
+       "line": "11",
+       "text": "27",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Frankental",
+     "lines": [
+      "13"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "13",
+      "text": "10",
+      "late": 1,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": {
+      "line": "13",
+      "text": "2"
+     },
+     "then": [
+      {
+       "line": "13",
+       "text": "17",
+       "late": 0
+      },
+      {
+       "line": "13",
+       "text": "24",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Albisgütli",
+     "lines": [
+      "13"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "13",
+      "text": "7",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "13",
+       "text": "14",
+       "late": 0
+      },
+      {
+       "line": "13",
+       "text": "29",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Triemliplatz",
+     "lines": [
+      "14"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "14",
+      "text": "9",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": {
+      "line": "14",
+      "text": "1"
+     },
+     "then": [
+      {
+       "line": "14",
+       "text": "16",
+       "late": 0
+      },
+      {
+       "line": "14",
+       "text": "24",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Seebach",
+     "lines": [
+      "14"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "14",
+      "text": "7",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "14",
+       "text": "14",
+       "late": 0
+      },
+      {
+       "line": "14",
+       "text": "22",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Werdhölzli",
+     "lines": [
+      "17"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "17",
+      "text": "11",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": {
+      "line": "17",
+      "text": "4"
+     },
+     "then": [
+      {
+       "line": "17",
+       "text": "19",
+       "late": 0
+      },
+      {
+       "line": "17",
+       "text": "26",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Bahnhofplatz/HB",
+     "lines": [
+      "17"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "17",
+      "text": "12",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": {
+      "line": "17",
+      "text": "5"
+     },
+     "then": [
+      {
+       "line": "17",
+       "text": "19",
+       "late": 0
+      },
+      {
+       "line": "17",
+       "text": "27",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Rütihof",
+     "lines": [
+      "46"
+     ],
+     "type": "bus",
+     "next": {
+      "line": "46",
+      "text": "13",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": {
+      "line": "46",
+      "text": "5"
+     },
+     "then": [
+      {
+       "line": "46",
+       "text": "20",
+       "late": 0
+      },
+      {
+       "line": "46",
+       "text": "28",
+       "late": 0
+      }
+     ]
+    }
+   ],
+   "note": {
+    "lines": [
+     "4"
+    ],
+    "text": "closer at Central"
+   }
+  }
+ ]
+}

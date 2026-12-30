@@ -1,0 +1,31 @@
+{
+ "lines": {
+  "2": {"type": "tram", "background": "#DE141C", "text": "#FFFFFF", "networkMapColor": "#ED1C24"},
+  "3": {"type": "tram", "background": "#00853A", "text": "#FFFFFF", "networkMapColor": "#00AC4F"},
+  "4": {"type": "tram", "background": "#49479D", "text": "#FFFFFF", "networkMapColor": "#49479D"},
+  "5": {"type": "tram", "background": "#8A5A30", "text": "#FFFFFF", "networkMapColor": "#956438"},
+  "6": {"type": "tram", "background": "#D99F4F", "text": "#0C1A30", "networkMapColor": "#D99F4F"},
+  "7": {"type": "tram", "background": "#1D1D20", "text": "#FFFFFF", "networkMapColor": "#231F20"},
+  "8": {"type": "tram", "background": "#A6CE39", "text": "#0C1A30", "networkMapColor": "#A6CE39"},
+  "9": {"type": "tram", "background": "#49479D", "text": "#FFFFFF", "networkMapColor": "#49479D"},
+  "10": {"type": "tram", "background": "#DB1C7A", "text": "#FFFFFF", "networkMapColor": "#EE3897"},
+  "11": {"type": "tram", "background": "#00853A", "text": "#FFFFFF", "networkMapColor": "#00AC4F"},
+  "12": {"type": "tram", "background": "#7AD0E2", "text": "#0C1A30", "networkMapColor": "#7AD0E2"},
+  "13": {"type": "tram", "background": "#FFD503", "text": "#0C1A30", "networkMapColor": "#FFD503"},
+  "14": {"type": "tram", "background": "#007AB8", "text": "#FFFFFF", "networkMapColor": "#00AEEF"},
+  "15": {"type": "tram", "background": "#DE141C", "text": "#FFFFFF", "networkMapColor": "#ED1C24"},
+  "17": {"type": "tram", "background": "#9E1762", "text": "#FFFFFF", "networkMapColor": "#9E1762"},
+  "31": {"type": "bus", "background": "#9FA3CD", "text": "#0C1A30", "networkMapColor": "#9FA3CD"},
+  "32": {"type": "bus", "background": "#DAB2D2", "text": "#0C1A30", "networkMapColor": "#DAB2D2"},
+  "33": {"type": "bus", "background": "#E9E6A5", "text": "#0C1A30", "networkMapColor": "#E9E6A5"},
+  "46": {"type": "bus", "background": "#C5DFA5", "text": "#0C1A30", "networkMapColor": "#C5DFA5"},
+  "72": {"type": "bus", "background": "#D8AA99", "text": "#0C1A30", "networkMapColor": "#D8AA99"}
+ },
+ "defaults": {
+  "tram": {"background": "#5A6473", "text": "#FFFFFF"},
+  "bus": {"background": "#82BFE7", "text": "#0C1A30"},
+  "funicular": {"background": "#5A6473", "text": "#FFFFFF"},
+  "boat": {"background": "#0A5C9E", "text": "#FFFFFF"}
+ },
+ "plateShape": {"tram": "square", "bus": "round", "funicular": "slanted", "boat": "hull"}
+}

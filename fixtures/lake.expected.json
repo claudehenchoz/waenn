@@ -1,0 +1,408 @@
+{
+ "layout": {
+  "columns": 2,
+  "rowHeight": 80,
+  "size": "roomy",
+  "scrolls": false
+ },
+ "board": [
+  {
+   "name": "Bürkliplatz",
+   "walk": 2,
+   "rows": [
+    {
+     "terminal": "Schlieren Geissweid",
+     "lines": [
+      "2"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "2",
+      "text": "3",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "2",
+       "text": "10",
+       "late": 0
+      },
+      {
+       "line": "2",
+       "text": "18",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Klusplatz",
+     "lines": [
+      "2"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "2",
+      "text": "5",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "2",
+       "text": "12",
+       "late": 0
+      },
+      {
+       "line": "2",
+       "text": "27",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Laubegg",
+     "lines": [
+      "5"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "5",
+      "text": "5",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "5",
+       "text": "20",
+       "late": 0
+      },
+      {
+       "line": "5",
+       "text": "27",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Bahnhof Stadelhofen",
+     "lines": [
+      "5"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "5",
+      "text": "11",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "5",
+       "text": "18",
+       "late": 0
+      },
+      {
+       "line": "5",
+       "text": "26",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Hardturm",
+     "lines": [
+      "8"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "8",
+      "text": "4",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "8",
+       "text": "12",
+       "late": 0
+      },
+      {
+       "line": "8",
+       "text": "19",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Kirche Fluntern",
+     "lines": [
+      "8"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "8",
+      "text": "6",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "8",
+       "text": "14",
+       "late": 0
+      },
+      {
+       "line": "8",
+       "text": "21",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Heuried",
+     "lines": [
+      "9"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "9",
+      "text": "7",
+      "late": 1,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "9",
+       "text": "21",
+       "late": 0
+      },
+      {
+       "line": "9",
+       "text": "29",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Hirzenbach",
+     "lines": [
+      "9"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "9",
+      "text": "2",
+      "late": 0,
+      "leaveNow": true,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "9",
+       "text": "9",
+       "late": 0
+      },
+      {
+       "line": "9",
+       "text": "17",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Auzelg",
+     "lines": [
+      "11"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "11",
+      "text": "2",
+      "late": 0,
+      "leaveNow": true,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "11",
+       "text": "9",
+       "late": 0
+      },
+      {
+       "line": "11",
+       "text": "17",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Tiefenbrunnen",
+     "lines": [
+      "11"
+     ],
+     "type": "tram",
+     "next": {
+      "line": "11",
+      "text": "6",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": {
+      "line": "11",
+      "text": "now"
+     },
+     "then": [
+      {
+       "line": "11",
+       "text": "13",
+       "late": 0
+      },
+      {
+       "line": "11",
+       "text": "21",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Kilchberg Neuweid",
+     "lines": [
+      "161"
+     ],
+     "type": "bus",
+     "next": {
+      "line": "161",
+      "text": "26",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "161",
+       "text": "56",
+       "late": 0
+      },
+      {
+       "line": "161",
+       "text": "11:29",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Kilchberg Lindt & Sprüngli",
+     "lines": [
+      "165"
+     ],
+     "type": "bus",
+     "next": {
+      "line": "165",
+      "text": "3",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "165",
+       "text": "18",
+       "late": 0
+      },
+      {
+       "line": "165",
+       "text": "33",
+       "late": 0
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "name": "Bürkliplatz pier",
+   "walk": 3,
+   "rows": [
+    {
+     "terminal": "Kilchberg round trip",
+     "lines": [
+      "3731"
+     ],
+     "type": "boat",
+     "next": {
+      "line": "3731",
+      "text": "27",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": [
+      {
+       "line": "3731",
+       "text": "11:30",
+       "late": 0
+      },
+      {
+       "line": "3731",
+       "text": "12:30",
+       "late": 0
+      }
+     ]
+    },
+    {
+     "terminal": "Horgen",
+     "lines": [
+      "3730"
+     ],
+     "type": "boat",
+     "next": {
+      "line": "3730",
+      "text": "11:20",
+      "late": 0,
+      "leaveNow": false,
+      "trip": null
+     },
+     "tooSoon": null,
+     "then": []
+    }
+   ],
+   "note": null
+  },
+  {
+   "name": "Kantonalbank",
+   "walk": 4,
+   "rows": [],
+   "note": {
+    "lines": [
+     "2",
+     "5",
+     "9",
+     "11"
+    ],
+    "text": "Same trams, closer at Bürkliplatz"
+   }
+  }
+ ]
+}

@@ -1,0 +1,335 @@
+{
+ "trips": [
+  {
+   "category": "T",
+   "number": "15",
+   "to": "Zürich Tiefenbrunnen, Bahnhof",
+   "cancelled": false,
+   "passList": [
+    {
+     "station": {
+      "id": "8591101",
+      "name": "Zürich, Bucheggplatz",
+      "coordinate": {
+       "x": 47.39841,
+       "y": 8.53329
+      }
+     },
+     "arrival": null,
+     "departure": "2026-12-30T10:07:00+0100",
+     "delay": 0,
+     "prognosis": {
+      "arrival": null,
+      "departure": "2026-12-30T10:07:00+0100"
+     }
+    },
+    {
+     "station": {
+      "id": "8591246",
+      "name": "Zürich, Laubiweg",
+      "coordinate": {
+       "x": 47.39499,
+       "y": 8.53634
+      }
+     },
+     "arrival": "2026-12-30T10:08:00+0100",
+     "departure": "2026-12-30T10:09:00+0100",
+     "delay": 0,
+     "prognosis": {
+      "arrival": "2026-12-30T10:08:00+0100",
+      "departure": "2026-12-30T10:09:00+0100"
+     }
+    },
+    {
+     "station": {
+      "id": "8591335",
+      "name": "Zürich, Schaffhauserplatz",
+      "coordinate": {
+       "x": 47.39163,
+       "y": 8.53871
+      }
+     },
+     "arrival": "2026-12-30T10:10:00+0100",
+     "departure": "2026-12-30T10:10:00+0100",
+     "delay": 0,
+     "prognosis": {
+      "arrival": "2026-12-30T10:10:00+0100",
+      "departure": "2026-12-30T10:10:00+0100"
+     }
+    },
+    {
+     "station": {
+      "id": "8591324",
+      "name": "Zürich, Röslistrasse",
+      "coordinate": {
+       "x": 47.38866,
+       "y": 8.5405
+      }
+     },
+     "arrival": "2026-12-30T10:11:00+0100",
+     "departure": "2026-12-30T10:11:00+0100",
+     "delay": 0,
+     "prognosis": {
+      "arrival": "2026-12-30T10:11:00+0100",
+      "departure": "2026-12-30T10:11:00+0100"
+     }
+    },
+    {
+     "station": {
+      "id": "8591298",
+      "name": "Zürich, Ottikerstrasse",
+      "coordinate": {
+       "x": 47.38519,
+       "y": 8.54241
+      }
+     },
+     "arrival": "2026-12-30T10:12:00+0100",
+     "departure": "2026-12-30T10:13:00+0100",
+     "delay": 0,
+     "prognosis": {
+      "arrival": "2026-12-30T10:12:00+0100",
+      "departure": "2026-12-30T10:13:00+0100"
+     }
+    },
+    {
+     "station": {
+      "id": "8591373",
+      "name": "Zürich, Sonneggstrasse",
+      "coordinate": {
+       "x": 47.38284,
+       "y": 8.54369
+      }
+     },
+     "arrival": "2026-12-30T10:13:00+0100",
+     "departure": "2026-12-30T10:14:00+0100",
+     "delay": 0,
+     "prognosis": {
+      "arrival": "2026-12-30T10:13:00+0100",
+      "departure": "2026-12-30T10:14:00+0100"
+     }
+    },
+    {
+     "station": {
+      "id": "8591174",
+      "name": "Zürich, Haldenegg",
+      "coordinate": {
+       "x": 47.37965,
+       "y": 8.54451
+      }
+     },
+     "arrival": "2026-12-30T10:14:00+0100",
+     "departure": "2026-12-30T10:15:00+0100",
+     "delay": 0,
+     "prognosis": {
+      "arrival": "2026-12-30T10:14:00+0100",
+      "departure": "2026-12-30T10:15:00+0100"
+     }
+    },
+    {
+     "station": {
+      "id": "8588078",
+      "name": "Zürich, Central",
+      "coordinate": {
+       "x": 47.37684,
+       "y": 8.54394
+      }
+     },
+     "arrival": "2026-12-30T10:16:00+0100",
+     "departure": "2026-12-30T10:17:00+0100",
+     "delay": 0,
+     "prognosis": {
+      "arrival": "2026-12-30T10:16:00+0100",
+      "departure": "2026-12-30T10:17:00+0100"
+     }
+    },
+    {
+     "station": {
+      "id": "8591327",
+      "name": "Zürich, Rudolf-Brun-Brücke",
+      "coordinate": {
+       "x": 47.37395,
+       "y": 8.54293
+      }
+     },
+     "arrival": "2026-12-30T10:18:00+0100",
+     "departure": "2026-12-30T10:18:00+0100",
+     "delay": 0,
+     "prognosis": {
+      "arrival": "2026-12-30T10:18:00+0100",
+      "departure": "2026-12-30T10:18:00+0100"
+     }
+    },
+    {
+     "station": {
+      "id": "8591309",
+      "name": "Zürich, Rathaus",
+      "coordinate": {
+       "x": 47.37174,
+       "y": 8.54288
+      }
+     },
+     "arrival": "2026-12-30T10:19:00+0100",
+     "departure": "2026-12-30T10:19:00+0100",
+     "delay": 0,
+     "prognosis": {
+      "arrival": "2026-12-30T10:19:00+0100",
+      "departure": "2026-12-30T10:19:00+0100"
+     }
+    },
+    {
+     "station": {
+      "id": "8591183",
+      "name": "Zürich, Helmhaus",
+      "coordinate": {
+       "x": 47.37007,
+       "y": 8.54329
+      }
+     },
+     "arrival": "2026-12-30T10:20:00+0100",
+     "departure": "2026-12-30T10:20:00+0100",
+     "delay": 0,
+     "prognosis": {
+      "arrival": "2026-12-30T10:20:00+0100",
+      "departure": "2026-12-30T10:20:00+0100"
+     }
+    },
+    {
+     "station": {
+      "id": "8576193",
+      "name": "Zürich, Bellevue",
+      "coordinate": {
+       "x": 47.36709,
+       "y": 8.54512
+      }
+     },
+     "arrival": "2026-12-30T10:22:00+0100",
+     "departure": "2026-12-30T10:22:00+0100",
+     "delay": 0,
+     "prognosis": {
+      "arrival": "2026-12-30T10:22:00+0100",
+      "departure": "2026-12-30T10:22:00+0100"
+     }
+    },
+    {
+     "station": {
+      "id": "8576195",
+      "name": "Zürich, Opernhaus",
+      "coordinate": {
+       "x": 47.36541,
+       "y": 8.54765
+      }
+     },
+     "arrival": "2026-12-30T10:23:00+0100",
+     "departure": "2026-12-30T10:23:00+0100",
+     "delay": 0,
+     "prognosis": {
+      "arrival": "2026-12-30T10:23:00+0100",
+      "departure": "2026-12-30T10:23:00+0100"
+     }
+    },
+    {
+     "station": {
+      "id": "8576196",
+      "name": "Zürich, Kreuzstrasse",
+      "coordinate": {
+       "x": 47.36319,
+       "y": 8.5498
+      }
+     },
+     "arrival": "2026-12-30T10:24:00+0100",
+     "departure": "2026-12-30T10:24:00+0100",
+     "delay": 0,
+     "prognosis": {
+      "arrival": "2026-12-30T10:24:00+0100",
+      "departure": "2026-12-30T10:24:00+0100"
+     }
+    },
+    {
+     "station": {
+      "id": "8576197",
+      "name": "Zürich, Feldeggstrasse",
+      "coordinate": {
+       "x": 47.36051,
+       "y": 8.55206
+      }
+     },
+     "arrival": "2026-12-30T10:25:00+0100",
+     "departure": "2026-12-30T10:26:00+0100",
+     "delay": 0,
+     "prognosis": {
+      "arrival": "2026-12-30T10:25:00+0100",
+      "departure": "2026-12-30T10:26:00+0100"
+     }
+    },
+    {
+     "station": {
+      "id": "8576198",
+      "name": "Zürich, Höschgasse",
+      "coordinate": {
+       "x": 47.358,
+       "y": 8.55421
+      }
+     },
+     "arrival": "2026-12-30T10:26:00+0100",
+     "departure": "2026-12-30T10:27:00+0100",
+     "delay": 0,
+     "prognosis": {
+      "arrival": "2026-12-30T10:26:00+0100",
+      "departure": "2026-12-30T10:27:00+0100"
+     }
+    },
+    {
+     "station": {
+      "id": "8576199",
+      "name": "Zürich, Fröhlichstrasse",
+      "coordinate": {
+       "x": 47.35517,
+       "y": 8.5569
+      }
+     },
+     "arrival": "2026-12-30T10:28:00+0100",
+     "departure": "2026-12-30T10:28:00+0100",
+     "delay": 0,
+     "prognosis": {
+      "arrival": "2026-12-30T10:28:00+0100",
+      "departure": "2026-12-30T10:28:00+0100"
+     }
+    },
+    {
+     "station": {
+      "id": "8576200",
+      "name": "Zürich, Wildbachstrasse",
+      "coordinate": {
+       "x": 47.35319,
+       "y": 8.55887
+      }
+     },
+     "arrival": "2026-12-30T10:29:00+0100",
+     "departure": "2026-12-30T10:29:00+0100",
+     "delay": 0,
+     "prognosis": {
+      "arrival": "2026-12-30T10:29:00+0100",
+      "departure": "2026-12-30T10:29:00+0100"
+     }
+    },
+    {
+     "station": {
+      "id": "8576182",
+      "name": "Zürich Tiefenbrunnen, Bahnhof",
+      "coordinate": {
+       "x": 47.35042,
+       "y": 8.56099
+      }
+     },
+     "arrival": "2026-12-30T10:30:00+0100",
+     "departure": null,
+     "delay": 0,
+     "prognosis": {
+      "arrival": "2026-12-30T10:30:00+0100",
+      "departure": null
+     }
+    }
+   ]
+  }
+ ]
+}

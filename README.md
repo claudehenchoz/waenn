@@ -64,7 +64,11 @@ The app's tests check the rules against real departures in `fixtures/`, and comp
 1. Raise `waenn.version` in `gradle.properties` and commit.
 2. Tag that commit and push both, for example: `git tag v0.1.2 && git push origin main v0.1.2`
 
-GitHub then runs the tests, builds and signs the `.apk`, and attaches it to a new release. To try the build without releasing, use "Run workflow" on the Actions page.
+GitHub then runs the tests, builds and signs the `.apk`, and attaches it to a new release.
+
+The release notes are written from the commits since the last tag: `feat:` goes under New, `fix:` under Fixed, and the rest is left out. So write those subjects for users. To see the notes first, run `tools/release-notes.sh 0.1.2`.
+
+To try the build without releasing, use "Run workflow" on the Actions page.
 
 **The signing key.** A phone only accepts an update signed with the same key as the installed app. The key is `keystore/waenn-release.jks`, its password is in `keystore.properties`, and neither is in git. If they are lost, everyone has to uninstall before they can install a newer version, so keep a copy in a password manager. GitHub needs them once, as secrets:
 

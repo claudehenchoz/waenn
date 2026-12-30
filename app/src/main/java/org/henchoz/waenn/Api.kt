@@ -19,9 +19,19 @@ object Api {
 
     fun search(text: String): List<Candidate> = get("locations?type=station&query=" + enc(text), ::readNearby).stops
 
-    // 120 is no slower than 60, and lasts twice as long when the connection goes away.
-    fun departures(id: String, boat: Boolean): List<Departure> = get(
-        "stationboard?id=${enc(id)}&limit=${if (boat) 30 else 120}$FIELDS" + if (boat) "&fields[]=stationboard/passList/station/name" else "", ::readDepartures)
+    /**
+     * The API leaves out a vehicle once its planned time has passed, even if it is late and still to come.
+     * So ask from [LATEST_SECONDS] back, and drop what has really left. The limit covers those extra minutes too.
+     */
+    fun departures(id: String, boat: Boolean, now: Long = System.currentTimeMillis() / 1000): List<Departure> = stillToCome(get(
+        "stationboard?id=${enc(id)}&datetime=${enc(dateAndTime(now - LATEST_SECONDS))}&limit=${if (boat) 40 else 180}$FIELDS" +
+            if (boat) "&fields[]=stationboard/passList/station/name" else "", ::readDepartures), now)
+
+    /** Keeps the last minute, for the vehicle that is standing at the stop. */
+    fun stillToCome(all: List<Departure>, now: Long) = all.filter { it.at > now - 60 }
+
+    /** Vehicles later than this are missed. */
+    private const val LATEST_SECONDS = 20 * 60L
 
     fun trip(id: String, date: String?): Trip? = get("trip?id=${enc(id)}" + if (date != null) "&date=$date" else "", ::readTrip)
 

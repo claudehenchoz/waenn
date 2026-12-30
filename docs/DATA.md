@@ -52,11 +52,17 @@ That suits personal use. Before giving it to many people, put a small server in 
 - **`prognosis` at the first and last stop of a departure's `passList` can be nonsense:** an arrival after the departure, or a departure before the arrival. For the board use `departure` plus `delay`. For the card use `/trip`.
 - **Don't get walking times from `/connections`.** Asked for the way to Central, 133 m away, it answered: walk 5 minutes to the next stop and take tram 6 back.
 - **The API doesn't have the shape of the tracks for a trip.** `/trip` ignores `geometry=1`. Straight lines between stops, as in the design, are fine to start with. `/connections?geometry=1` does return real track shapes between two stops, if you want to prepare them ahead of time.
+- **Late vehicles vanish.** A departure is left out once its *planned* time has passed, even if it is late and still to come. Tested: 6 were missing at 10 stops, one of them 6 minutes late. Send `&datetime=` 20 minutes back (`2026-12-30 14:31`, Zürich time), raise `limit` to match, and drop what has left by its expected time.
 - **Cancelled trips:** `showCancelled=1` includes them, and `fields[]=stationboard/cancelled` marks them with `true`. Tested: Central had 5 at once on 30 December 2026. Their `delay` is `null`. Without the option they are left out.
 - **Short names:** `data/names.json` has the exceptions, and `shortName()` does the rest. New terminals will show up. Check that they fit.
 
 ## Vehicle positions
 The docs list no GPS positions, and Transitland's entry for the national live feed shows none either. The position is worked out from stop times, so describe it as "between two stops" and never as exact.
+
+ZVV doesn't publish any either. Its website's own service has a `lastPos` for each trip, but that is calculated as well: over a minute, 9 buses sat exactly on the drawn line, moved evenly and waited at stops for the full minute. opentransportdata.swiss says vehicle positions "are not available on the platform".
+
+## Why ZVV's website can show another delay
+Compared over 440 departures at 5 stops: 79% the same, the rest one minute apart, in both directions. Both count in whole minutes and update at different moments. ZVV's service is not open for reuse: its legal notice asks for written permission.
 
 ## If this API isn't enough
 The official source is opentransportdata.swiss, with a free key. Its journey planner (OJP 2.0) has a TypeScript kit, `ojp-sdk`, MIT licence, version 0.23.8 when checked. The key must stay on a server. Not tested here.

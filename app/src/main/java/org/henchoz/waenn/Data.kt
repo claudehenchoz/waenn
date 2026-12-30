@@ -57,6 +57,10 @@ fun shortName(raw: String): String = shortNames.getOrPut(raw) {
 
 private val zurich = TimeZone.getTimeZone("Europe/Zurich")
 
+/** Epoch seconds to "2026-12-30 10:02" in Zürich, as the API wants it. */
+fun dateAndTime(s: Long): String =
+    java.time.LocalDateTime.ofEpochSecond(s + zurich.getOffset(s * 1000) / 1000, 0, java.time.ZoneOffset.UTC).toString().take(16).replace('T', ' ')
+
 /** Epoch seconds to "10:02" in Zürich, wherever the phone thinks it is. */
 fun clock(s: Long): String {
     val m = Math.floorMod(s + zurich.getOffset(s * 1000) / 1000, 86400L).toInt() / 60

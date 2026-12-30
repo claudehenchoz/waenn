@@ -136,4 +136,21 @@ class RulesTest {
         assertEquals("Central", shortName(Data.near(47.3768, 8.5439).first { it.icon == "tram" }.raw))
         assertEquals("Limmatplatz", shortName(Data.search("limmatpl").first().raw))
     }
+
+    /** The API was seen to leave these out: tram 2 at Bellevue, planned 14:49, came at 14:55. */
+    @Test fun lateVehicleStaysUntilItHasLeft() {
+        val now = seconds("2026-12-30T14:51:17+0100")
+        fun tram(planned: String, late: Int) = Departure("2", Type.TRAM, null, null, "Schlieren Geissweid", seconds("2026-12-30T$planned:00+0100"), late, true)
+        val late = tram("14:49", 6); val gone = tram("14:48", 1); val atStop = tram("14:51", 0); val next = tram("14:57", 0)
+        val list = Api.stillToCome(listOf(gone, late, atStop, next), now)
+        assertEquals(listOf(late, atStop, next), list)
+        val row = buildBoard(listOf(Stop("1", "Bellevue", 50.0, 0.0, 0.0, list)), now)[0].rows[0]
+        assertEquals(Show("2", "3", 6), row.next)
+    }
+
+    @Test fun datesForTheApiAreInZurichTime() {
+        assertEquals("2026-12-30 14:31", dateAndTime(seconds("2026-12-30T14:31:17+0100")))
+        assertEquals("2026-12-31 23:50", dateAndTime(seconds("2027-01-01T00:10:00+0100") - 1200))
+        assertEquals("2026-07-01 08:00", dateAndTime(seconds("2026-07-01T08:00:00+0200")))
+    }
 }

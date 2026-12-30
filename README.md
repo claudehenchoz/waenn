@@ -42,3 +42,12 @@ The release stops if the `.apk` is not signed with that key.
 | `data/` | Line colours, short names, stop positions, routes, and a rough lake and river outline |
 | `fixtures/` | Real departures from 30 December 2026, with the board each one should produce |
 | `reference/` | The rules as small, tested JavaScript. Run `node --test` |
+
+## Licence
+Copyright (C) 2026 Claude Henchoz
+
+Wänn is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It comes without any warranty. See [LICENSE](LICENSE).
+
+`SPDX-License-Identifier: GPL-3.0-or-later`
+
+The Archivo font is not covered by this: it has its own licence, the SIL Open Font License, in `app/src/main/assets/archivo-license.txt`.

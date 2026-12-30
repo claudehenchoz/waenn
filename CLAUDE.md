@@ -21,3 +21,13 @@ Read `docs/SPEC.md` before writing code. Read `docs/DATA.md` before touching the
 - `node --test` runs the reference tests. Keep them passing, or port them with the logic.
 - Compare your screens with `design/screenshots/` at 390 × 844, using `fixtures/` with the clock fixed at 10:02:30.
 - Do not port `design/prototype/render.js`. It only exists so the prototype opens without a build.
+
+## Releasing
+Only release when asked: pushing a version tag publishes the app to everyone.
+1. Raise `waenn.version` in `gradle.properties` and commit. The tag must match it, or the release stops.
+2. Preview the notes with `tools/release-notes.sh 0.1.2` (the new version).
+3. Tag that commit and push both: `git tag v0.1.2 && git push origin main v0.1.2`
+
+GitHub then tests, builds, signs and publishes the `.apk` with its release notes. For a trial run that publishes nothing: `gh workflow run release.yml --ref main`.
+
+The notes are the first lines of the `feat:` and `fix:` commits since the last tag, word for word. Write those lines for users. Use another type, such as `docs:` or `ci:`, for changes users won't notice.

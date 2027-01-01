@@ -7,7 +7,7 @@
 <p>
   <img src="docs/images/board.png" width="320" alt="The board in the Bäckeranlage park: departures from the stops Bäckeranlage, Helvetiaplatz and Militär-/Langstrasse, each with its walking time">
   &nbsp;
-  <img src="docs/images/vehicle.png" width="320" alt="The card for tram 8 to Hardturm: a countdown of 11:03, 'Leave in 9 min', and a map showing the tram between Bürkliplatz and Rentenanstalt, 6 stops away">
+  <img src="docs/images/vehicle.png" width="320" alt="The card for tram 8 to Hardturm: a countdown of 13:56, 'Leave in 11 min', and a map showing the tram between Kunsthaus and Bellevue, 8 stops away">
 </p>
 
 ## You're in the park, and want to go home
@@ -16,12 +16,12 @@ You're sitting in the middle of the Bäckeranlage. Which stop do you walk to, an
 **Open the app** (left). There's nothing to type.
 - The three closest stops are listed with the time it takes to walk there.
 - The big number is the minutes until the next one **you can still reach on foot**. Any you would miss are never the big number: the last one you'd just miss is small, grey and struck out.
-- A black box means **leave now**. Here, you'd have to get up for bus 31 to Kienastenwies.
-- A red `+3` means 3 minutes late. The countdown already includes it.
+- A black box means **leave now**. Here, you'd have to get up for bus 31 to Herdernstrasse.
+- A red `+1` means 1 minute late. The countdown already includes it.
 - Each line keeps its place in the list, so you soon know where to look for yours.
 
 **Tap a line** (right) to see where the vehicle is.
-- Tram 8 to Hardturm is 6 stops away, and you can stay seated for another 9 minutes.
+- Tram 8 to Hardturm is 8 stops away, and you can stay seated for another 11 minutes.
 - The two bars at the bottom show the race to the stop: the tram's way and yours.
 - The buttons at the very bottom switch to the vehicles after it.
 

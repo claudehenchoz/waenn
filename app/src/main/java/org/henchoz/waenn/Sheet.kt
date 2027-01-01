@@ -102,7 +102,7 @@ class Sheet(context: Context) : ViewGroup(context) {
         val all = s.departures.filter { it.terminal == terminal && it.line in lines }
         var f = dep ?: return
         all.firstOrNull { it.key == f.key }?.let { f = it; dep = it }
-        val ahead = all.filter { !it.cancelled && it.at > now && it.at - now < LOOK_AHEAD_SECONDS }.sortedBy { it.at }
+        val ahead = all.soon(now)
 
         if (now >= f.at && !f.cancelled) {
             if (leftAt == 0L) leftAt = now

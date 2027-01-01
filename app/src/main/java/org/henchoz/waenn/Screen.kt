@@ -76,7 +76,7 @@ class Screen(context: Context) : FrameLayout(context) {
             s == null -> null
             age >= 3600 -> "Updated at ${clock(s.updatedAt)}"
             age >= STALE_SECONDS -> "Updated ${(age + 30) / 60} min ago"
-            s.quiet -> "Nothing nearby in the next hour"
+            nothingSoon(s.stops, now) -> "Nothing nearby in the next hour"
             approximate && !s.chosen -> "Approximate location"
             else -> null
         }

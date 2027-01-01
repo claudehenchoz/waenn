@@ -7,7 +7,8 @@ const NOUN = { tram: 'trams', bus: 'buses', funicular: 'funicular', boat: 'boats
 
 export const LEAVE_NOW_SECONDS = 60;
 export const CLOCK_AFTER_SECONDS = 3600;
-export const LOOK_AHEAD_SECONDS = 10 * 3600;
+export const SHOW_WITHIN_SECONDS = 3600;
+export const LOOK_AHEAD_SECONDS = 10 * 3600; // only for the next departure when nothing leaves within the hour
 export const ONE_COLUMN_MAX_ROWS = 9;
 
 /** Straight-line metres to minutes on foot. 1.3 allows for corners, 75 m a minute is an unhurried walk. */
@@ -45,15 +46,18 @@ export function departures(response, names) {
 
 const label = (d, now) => (d.at - now >= CLOCK_AFTER_SECONDS ? clock(d.at) : String(Math.floor((d.at - now) / 60)));
 
+const ahead = (d, now, within) => d.at > now && d.at - now < within;
+const reachable = (d, walk, now) => d.at - now >= walk * 60;
+
 /** Lines sharing a terminal at one stop become one row. Null when nothing can be reached. */
 function toRow(terminal, list, walk, now) {
-  const ahead = list.filter((d) => d.at > now && d.at - now < LOOK_AHEAD_SECONDS).sort((a, b) => a.at - b.at);
-  const ok = ahead.filter((d) => d.at - now >= walk * 60);
-  const missed = ahead.filter((d) => d.at - now < walk * 60).at(-1); // only the closest miss is shown
+  const sorted = [...list].sort((a, b) => a.at - b.at);
+  const ok = sorted.filter((d) => reachable(d, walk, now));
+  const missed = sorted.filter((d) => !reachable(d, walk, now)).at(-1); // only the closest miss is shown
   if (!ok.length) return null;
   const [next, ...rest] = ok;
   const show = (d) => ({ line: d.line, text: label(d, now), late: d.late });
-  const lines = [next.line, ...new Set(ahead.map((d) => d.line).filter((l) => l !== next.line))]; // next one on top
+  const lines = [next.line, ...new Set(sorted.map((d) => d.line).filter((l) => l !== next.line))]; // next one on top
   return {
     terminal, lines, type: next.type,
     next: { ...show(next), leaveNow: next.at - now - walk * 60 < LEAVE_NOW_SECONDS, trip: next.trip },
@@ -83,14 +87,17 @@ function arrange(rows, routes) {
 
 /**
  * stops: closest first, [{ name, walk, response }]. now: epoch seconds.
- * A line and terminal appear once, at the closest stop that has them. Further stops get a one-line note instead.
+ * Only the next hour counts. A line and terminal appear once, at the closest stop where they can be caught.
+ * Further stops get a one-line note instead.
  */
 export function buildBoard({ stops, now, names, routes }) {
   const seen = new Map();
-  return stops.map(({ name, walk, response }) => {
+  const board = stops.map(({ name, walk, response }) => {
     const own = new Map(), repeats = new Map();
-    for (const d of departures(response, names)) {
-      const key = d.line + '>' + d.terminal, first = seen.get(key) ?? seen.set(key, name).get(key);
+    const soon = departures(response, names).filter((d) => ahead(d, now, SHOW_WITHIN_SECONDS)), keyOf = (d) => d.line + '>' + d.terminal;
+    for (const d of soon) if (reachable(d, walk, now) && !seen.has(keyOf(d))) seen.set(keyOf(d), name);
+    for (const d of soon) {
+      const first = seen.get(keyOf(d)) ?? name; // not caught anywhere yet: it can still be the one just missed
       if (first !== name) { repeats.set(d.line, { at: first, type: d.type }); continue; }
       (own.get(d.terminal) || own.set(d.terminal, []).get(d.terminal)).push(d);
     }
@@ -100,7 +107,13 @@ export function buildBoard({ stops, now, names, routes }) {
     const lines = [...repeats.keys()].sort((a, b) => a - b);
     const note = lines.length ? { lines, text: rows.length ? `closer at ${at}` : `Same ${types.length === 1 ? NOUN[types[0]] : 'lines'}, closer at ${at}` } : null;
     return { name, walk, rows, note };
-  });
+  }).filter((s) => s.rows.length || s.note);
+  if (board.some((s) => s.rows.length)) return board;
+  for (const { name, walk, response } of stops) { // nothing within the hour: the next one from the closest stop
+    const [next] = departures(response, names).filter((d) => ahead(d, now, LOOK_AHEAD_SECONDS) && reachable(d, walk, now)).sort((a, b) => a.at - b.at);
+    if (next) return [{ name, walk, rows: [toRow(next.terminal, [next], walk, now)], note: null }];
+  }
+  return [];
 }
 
 /** Everything fits on one screen: rows shrink to suit. height is the viewport in CSS px. */
@@ -123,7 +136,7 @@ export function selectStops(candidates, { now, names, count = 3, skipIfNothingNe
     if (chosen.length === count) break;
     if (!c.id || !['tram', 'bus', 'cableway', 'ship'].includes(c.icon)) continue; // null icon: nothing running this season
     const list = departures(c.response, names).filter((d) => d.at > now);
-    if (!list.some((d) => d.at - now < 3600)) continue;
+    if (!list.some((d) => ahead(d, now, SHOW_WITHIN_SECONDS) && reachable(d, walkMinutes(c.distance), now))) continue;
     const leadsBack = (d) => d.type === 'funicular' && chosen.some((s) => shortName(s.name, names) === d.terminal || s.name === d.terminal);
     const onChosenLine = (d) => d.type === 'funicular' && [...shown].some((k) => k.startsWith(d.line + '>'));
     if (list.every((d) => onChosenLine(d) && leadsBack(d))) continue; // other end of a funicular you are already next to

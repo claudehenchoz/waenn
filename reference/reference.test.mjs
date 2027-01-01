@@ -25,6 +25,26 @@ test('a departure stops being reachable the second it is closer than the walk', 
   assert.equal(row('2026-12-30T10:03:01+0100').tooSoon.text, '1');
 });
 
+const tram = (to, time, number = '8') => ({ category: 'T', number, to: 'Zürich, ' + to, stop: { departure: `2026-12-30T${time}:00+0100`, delay: null } });
+const boardAt = (time, ...stops) => buildBoard({ stops: stops.map(([name, walk, ...stationboard]) => ({ name, walk, response: { stationboard } })), now: seconds(`2026-12-30T${time}+0100`), names, routes });
+
+test('only the next hour is shown', () => {
+  const [s] = boardAt('13:59:30', ['A', 4, tram('Zoo', '14:05'), tram('Zoo', '14:59'), tram('Zoo', '15:00'), tram('Depot', '17:57')]);
+  assert.deepEqual(s.rows.map((r) => [r.terminal, r.next.text, r.then.map((t) => t.text)]), [['Zoo', '5', ['59']]]);
+});
+
+test('a closer stop where it comes too late, or too soon to catch, does not hide a line', () => {
+  for (const time of ['17:57', '14:01']) {
+    const b = boardAt('13:59:30', ['A', 4, tram('Zoo', '14:05'), tram('Depot', time)], ['B', 6, tram('Depot', '14:10')]);
+    assert.deepEqual(b.map((s) => [s.name, s.rows.map((r) => r.terminal), s.note]), [['A', ['Zoo'], null], ['B', ['Depot'], null]]);
+  }
+});
+
+test('with nothing in the next hour, the next departure from the closest stop is left', () => {
+  const b = boardAt('01:00:30', ['A', 4, tram('Zoo', '01:02'), tram('Zoo', '05:10'), tram('Depot', '05:05')], ['B', 6, tram('Zoo', '05:00')]);
+  assert.deepEqual(b.map((s) => [s.name, s.rows.map((r) => [r.terminal, r.next.text, r.then])]), [['A', [['Depot', '05:05', []]]]]);
+});
+
 test('the top of the Polybahn is not offered to someone at the bottom', () => {
   const at = (to, category, number, m) => ({ category, number, to, stop: { departure: `2026-12-30T10:${m}:00+0100`, delay: null } });
   const boards = { 8503499: [at('Zürich Polyterrasse', 'FUN', '24', '05')], 8503500: [at('Zürich Central (Polybahn)', 'FUN', '24', '05')] };

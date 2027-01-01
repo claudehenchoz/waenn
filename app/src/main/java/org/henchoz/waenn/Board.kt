@@ -12,7 +12,8 @@ enum class Type(val word: String, val many: String, val rank: Int) {
 
 const val LEAVE_NOW_SECONDS = 60
 const val CLOCK_AFTER_SECONDS = 3600
-const val LOOK_AHEAD_SECONDS = 10 * 3600
+const val SHOW_WITHIN_SECONDS = 3600
+const val LOOK_AHEAD_SECONDS = 10 * 3600 // only for the next departure when nothing leaves within the hour
 const val ONE_COLUMN_MAX_ROWS = 9
 
 /** Straight-line metres to minutes on foot. 1.3 allows for corners, 75 m a minute is an unhurried walk. */
@@ -51,13 +52,27 @@ class Stop(val id: String, val name: String, val metres: Double, val lat: Double
 private fun label(d: Departure, now: Long, clockOnly: Boolean) =
     if (clockOnly || d.at - now >= CLOCK_AFTER_SECONDS) clock(d.at) else Math.floorDiv(d.at - now, 60L).toString()
 
+private fun Departure.ahead(now: Long, within: Int) = !cancelled && at > now && at - now < within
+private fun Departure.reachable(walk: Int, now: Long) = at - now >= walk * 60
+
+/** What the board and the card show: the next hour, soonest first. */
+fun List<Departure>.soon(now: Long) = filter { it.ahead(now, SHOW_WITHIN_SECONDS) }.sortedBy { it.at }
+
+/** True when nothing can be caught within the hour. The board then shows only the next departure after that. */
+fun nothingSoon(stops: List<Stop>, now: Long) = stops.none { s -> s.departures.any { it.ahead(now, SHOW_WITHIN_SECONDS) && it.reachable(s.walk, now) } }
+
+/** The closest stop with something to catch later on, with only its next departure. */
+fun nextLater(stops: List<Stop>, now: Long): Stop? = stops.firstNotNullOfOrNull { s ->
+    s.departures.filter { it.ahead(now, LOOK_AHEAD_SECONDS) && it.reachable(s.walk, now) }.minByOrNull { it.at }?.let { s.with(listOf(it)) }
+}
+
 private fun toRow(terminal: String, list: List<Departure>, walk: Int, now: Long, clockOnly: Boolean): Row? {
-    val ahead = list.filter { !it.cancelled && it.at > now && it.at - now < LOOK_AHEAD_SECONDS }.sortedBy { it.at }
-    val ok = ahead.filter { it.at - now >= walk * 60 }
-    val missed = ahead.lastOrNull { it.at - now < walk * 60 } // only the closest miss is shown
+    val sorted = list.sortedBy { it.at }
+    val ok = sorted.filter { it.reachable(walk, now) }
+    val missed = sorted.lastOrNull { !it.reachable(walk, now) } // only the closest miss is shown
     val next = ok.firstOrNull() ?: return null
     fun show(d: Departure) = Show(d.line, label(d, now, clockOnly), d.late)
-    val lines = LinkedHashMap<String, Type>().apply { put(next.line, next.type); ahead.forEach { putIfAbsent(it.line, it.type) } } // next one on top
+    val lines = LinkedHashMap<String, Type>().apply { put(next.line, next.type); sorted.forEach { putIfAbsent(it.line, it.type) } } // next one on top
     return Row(
         terminal, lines.keys.toList(), next.type, show(next),
         leaveNow = !clockOnly && next.at - now - walk * 60 < LEAVE_NOW_SECONDS,
@@ -101,15 +116,22 @@ private fun arrange(rows: List<Row>): List<Row> {
 }
 
 /**
- * A line and terminal appear once, at the closest stop that has them. Further stops get a one-line note instead.
+ * Only the next hour counts. A line and terminal appear once, at the closest stop where they can be caught.
+ * Further stops get a one-line note instead.
  */
 fun buildBoard(stops: List<Stop>, now: Long, clockOnly: Boolean = false): List<StopBoard> {
+    if (nothingSoon(stops, now)) {
+        val s = nextLater(stops, now) ?: return emptyList()
+        return listOf(StopBoard(s.id, s.name, s.walk, listOfNotNull(toRow(s.departures[0].terminal, s.departures, s.walk, now, clockOnly)), null))
+    }
     val seen = HashMap<String, String>()
     return stops.map { stop ->
         val own = LinkedHashMap<String, MutableList<Departure>>()
         val repeats = LinkedHashMap<String, Pair<String, Type>>()
-        for (d in stop.departures) {
-            val first = seen.getOrPut(d.line + ">" + d.terminal) { stop.name }
+        val soon = stop.departures.filter { it.ahead(now, SHOW_WITHIN_SECONDS) }
+        for (d in soon) if (d.reachable(stop.walk, now)) seen.putIfAbsent(d.line + ">" + d.terminal, stop.name)
+        for (d in soon) {
+            val first = seen[d.line + ">" + d.terminal] ?: stop.name // not caught anywhere yet: it can still be the one just missed
             if (first != stop.name) repeats[d.line] = first to d.type
             else own.getOrPut(d.terminal) { ArrayList() }.add(d)
         }
@@ -122,7 +144,7 @@ fun buildBoard(stops: List<Stop>, now: Long, clockOnly: Boolean = false): List<S
             Note(lines, lines.map { repeats[it]!!.second }, if (rows.isNotEmpty()) "closer at $at" else "Same ${if (types.size == 1) types[0].many else "lines"}, closer at $at")
         }
         StopBoard(stop.id, stop.name, stop.walk, rows, note)
-    }
+    }.filter { it.rows.isNotEmpty() || it.note != null }
 }
 
 /** Everything fits on one screen: rows shrink to suit. [height] is the screen in dp. */
@@ -152,7 +174,7 @@ fun selectStops(
         if (chosen.size == count) break
         if (!c.usable) continue
         val list = all.filter { !it.cancelled && it.at > now }
-        if (list.none { it.at - now < 3600 }) continue
+        if (list.none { it.ahead(now, SHOW_WITHIN_SECONDS) && it.reachable(walkMinutes(c.metres), now) }) continue
         val otherEnd = list.all { d ->
             d.type == Type.FUNICULAR && shown.any { it.startsWith(d.line + ">") } && chosen.any { it.name == d.terminal }
         }

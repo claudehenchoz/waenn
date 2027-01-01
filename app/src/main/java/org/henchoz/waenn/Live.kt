@@ -279,10 +279,7 @@ object Live {
         failed = ready.any { j.got[it.id] == null }
         if (stops.isEmpty() && (failed || j.unanswered)) { failed = true; return trouble(Problem.OFFLINE) }
         val quiet = stops.isEmpty()
-        val shown = if (!quiet) stops else known.firstNotNullOfOrNull { (c, all) ->
-            all.filter { !it.cancelled && it.at > t && it.at - t < LOOK_AHEAD_SECONDS }.minByOrNull { it.at }
-                ?.let { listOf(Stop(c.id, shortName(c.raw), c.metres, c.lat, c.lon, listOf(it))) }
-        } ?: run { board = null; old = null; return trouble(Problem.NOTHING) }
+        val shown = if (!quiet) stops else nextLater(known.map { (c, all) -> Stop(c.id, shortName(c.raw), c.metres, c.lat, c.lon, all) }, t)?.let(::listOf) ?: run { board = null; old = null; return trouble(Problem.NOTHING) }
         publish(Snapshot(j.place ?: shown[0].name, j.lat, j.lon, t, t, shown, j.candidates!!, quiet, j.chosen))
         if (recent.size > 60) recent.entries.removeAll { t - it.value.first > 60 }
     }

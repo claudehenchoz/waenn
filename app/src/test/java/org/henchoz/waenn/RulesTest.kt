@@ -77,6 +77,31 @@ class RulesTest {
         }
     }
 
+    private fun tram(to: String, time: String) = Departure("8", Type.TRAM, null, null, to, seconds("2026-12-30T$time:00+0100"), 0, true)
+    private fun stop(name: String, metres: Double, vararg d: Departure) = Stop(name, name, metres, 0.0, 0.0, d.toList())
+
+    @Test fun onlyTheNextHourIsShown() {
+        val stops = listOf(stop("A", 200.0, tram("Zoo", "14:05"), tram("Zoo", "14:59"), tram("Zoo", "15:00"), tram("Depot", "17:57")))
+        val rows = buildBoard(stops, t("13:59:30"))[0].rows
+        assertEquals(listOf("Zoo"), rows.map { it.terminal }); assertEquals(listOf("59"), rows[0].then.map { it.text })
+        assertFalse(nothingSoon(stops, t("13:59:30")))
+    }
+
+    @Test fun aCloserStopWhereItCannotBeCaughtDoesNotHideALine() {
+        for (time in listOf("17:57", "14:01")) {
+            val b = buildBoard(listOf(stop("A", 200.0, tram("Zoo", "14:05"), tram("Depot", time)), stop("B", 300.0, tram("Depot", "14:10"))), t("13:59:30"))
+            assertEquals(listOf("A" to listOf("Zoo"), "B" to listOf("Depot")), b.map { s -> s.name to s.rows.map { it.terminal } })
+            assertTrue(b.all { it.note == null })
+        }
+    }
+
+    @Test fun nothingInTheNextHourLeavesTheNextDeparture() {
+        val stops = listOf(stop("A", 200.0, tram("Zoo", "01:02"), tram("Zoo", "05:10"), tram("Depot", "05:05")), stop("B", 300.0, tram("Zoo", "05:00")))
+        val b = buildBoard(stops, t("01:00:30"))
+        assertTrue(nothingSoon(stops, t("01:00:30")))
+        assertEquals(listOf("A"), b.map { it.name }); assertEquals(listOf("Depot" to "05:05"), b[0].rows.map { it.terminal to it.next.text })
+    }
+
     @Test fun topOfThePolybahnIsNotOffered() {
         fun at(to: String, category: String, number: String, m: String) =
             """{"stationboard":[{"category":"$category","number":"$number","to":"$to","stop":{"departure":"2026-12-30T10:$m:00+0100","delay":null}}]}"""

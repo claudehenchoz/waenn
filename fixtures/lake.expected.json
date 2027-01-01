@@ -302,11 +302,6 @@
        "line": "161",
        "text": "56",
        "late": 0
-      },
-      {
-       "line": "161",
-       "text": "11:29",
-       "late": 0
       }
      ]
     },
@@ -353,33 +348,6 @@
      "next": {
       "line": "3731",
       "text": "27",
-      "late": 0,
-      "leaveNow": false,
-      "trip": null
-     },
-     "tooSoon": null,
-     "then": [
-      {
-       "line": "3731",
-       "text": "11:30",
-       "late": 0
-      },
-      {
-       "line": "3731",
-       "text": "12:30",
-       "late": 0
-      }
-     ]
-    },
-    {
-     "terminal": "Horgen",
-     "lines": [
-      "3730"
-     ],
-     "type": "boat",
-     "next": {
-      "line": "3730",
-      "text": "11:20",
       "late": 0,
       "leaveNow": false,
       "trip": null

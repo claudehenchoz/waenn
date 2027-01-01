@@ -20,7 +20,7 @@ Screenshots 01 to 04. The row states are drawn in 11.
 ### Which stops
 Code: `selectStops` in `reference/board.mjs`.
 - Ask for nearby stops, closest first. Keep tram, bus, funicular and boat stops. Skip trains.
-- Skip a stop with nothing leaving in the next 60 minutes, such as a summer-only boat pier.
+- Skip a stop with nothing to catch in the next 60 minutes, such as a summer-only boat pier.
 - Skip the far end of a funicular the person is already next to.
 - Take the first three.
 
@@ -34,15 +34,15 @@ This is weak on Zürich's hills. From Zähringerplatz, ETH/Universitätsspital i
 ### Rows
 Code: `buildBoard`. For each stop:
 - **One row per terminal.** Different lines to the same terminal share the row (6 and 10 to Bahnhofplatz/HB). Their plates stack, with the one that comes next on top.
-- **Each line and terminal appears once,** at the closest stop that has it. A further stop shows those lines as small plates with "closer at Central". If it has nothing else: "Same trams, closer at Bürkliplatz".
+- **Only the next 60 minutes.** Leave out anything later, also from the "then" times and the card's choices. A terminal with nothing to catch in that time has no row, such as a tram's odd last run to the depot. If that leaves the whole board empty, see "Nothing nearby" below.
+- **Each line and terminal appears once,** at the closest stop where it can be caught. A further stop shows those lines as small plates with "closer at Central". If it has nothing else: "Same trams, closer at Bürkliplatz".
 - **Reachable** means leaving in at least the walking time, counted in seconds, delay included.
 - **Big number:** the first reachable departure.
 - **Then:** the next two reachable ones.
 - **Too soon:** the latest departure that can't be reached any more, as a grey struck-out chip in front of the "then" times. Under a minute it reads "now". Show only one.
 - **Leave now:** when less than 60 seconds remain after the walk, the big number turns into a black pill with a walking figure.
 - **Late:** a red `+2` left of the big number, and next to a "then" time that is late. All minutes already include the delay. Show nothing when on time.
-- **Minutes** are rounded down and followed by ’ on the big number only. From 60 minutes on, show the clock time (11:20).
-- Leave out anything more than 10 hours away.
+- **Minutes** are rounded down and followed by ’ on the big number only. From 60 minutes on, show the clock time (11:20). That only happens when nothing leaves sooner.
 
 ### Order
 Fixed, so a line is always in the same place.
@@ -117,7 +117,7 @@ The design doesn't cover these. Build them plainly in the same style, and show t
 - **First load:** the three cards with grey placeholder rows. After that, open with the last board straight away while new data loads, as long as it is under 2 minutes old.
 - **No location:** say why it's needed, with a button to allow it and a search field for a stop.
 - **Offline, or the API is down:** keep counting down from the last data. After 90 seconds without an update, show "Updated 2 min ago" in the header. After 5 minutes, stop showing minutes and show clock times.
-- **Nothing nearby,** or night with nothing running: the next departure from the closest stop, as a clock time.
+- **Nothing nearby,** or night with nothing running: the next departure from the closest stop, as a clock time, up to 10 hours ahead.
 - **Cancelled:** see DATA.md. Leave it off the board. If it happens to the vehicle on the open card, say so and offer the next one.
 - **Attribution:** the data's terms ask for "Timetable data: opentransportdata.swiss". It needs a place that is easy to find, for example a small "About" screen.
 
@@ -132,6 +132,7 @@ The design doesn't cover these. Build them plainly in the same style, and show t
 - [ ] Works offline as described, in light and dark, with a screen reader.
 
 ## Where the design and these rules differ
+- Screenshot 01 and the prototype still show departures more than 60 minutes away: the 11:20 boat to Horgen, and some "then" times. The rule above leaves them out, and so does `fixtures/lake.expected.json`.
 - The Central screens show Bahnhofquai/HB as the third stop. By the rule above it would be ETH/Universitätsspital. Keep the fixture as it is: it tests the busiest case.
 - Bus 165 to Rüschlikon and the funicular note at Seilbahn Rigiblick were left out of the design and the fixtures. With live data they will appear.
 

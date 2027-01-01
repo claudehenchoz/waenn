@@ -9,7 +9,8 @@ export const LEAVE_NOW_SECONDS = 60;
 export const CLOCK_AFTER_SECONDS = 3600;
 export const SHOW_WITHIN_SECONDS = 3600;
 export const LOOK_AHEAD_SECONDS = 10 * 3600; // only for the next departure when nothing leaves within the hour
-export const ONE_COLUMN_MAX_ROWS = 9;
+export const MIN_ROW = 44; // the smallest comfortable tap
+export const LARGE_ROW = 50; // what the large type needs
 
 /** Straight-line metres to minutes on foot. 1.3 allows for corners, 75 m a minute is an unhurried walk. */
 export const walkMinutes = (metres, pace = 1) => Math.max(1, Math.ceil(((metres * 1.3) / 75) * pace));
@@ -150,14 +151,14 @@ export function buildBoard({ stops, now, names, routes }) {
   return [];
 }
 
-/** Everything fits on one screen: rows shrink to suit. height is the viewport in CSS px. */
-export function layout(board, height) {
-  const rowCount = board.reduce((n, s) => n + s.rows.length, 0), columns = rowCount <= ONE_COLUMN_MAX_ROWS ? 1 : 2;
+/** Everything fits on one screen: rows shrink to suit, and go side by side only when full-width ones don't fit. height is the viewport in CSS px. */
+export function layout(board, height, columns = 1) {
   const lines = board.reduce((n, s) => n + Math.ceil(s.rows.length / columns), 0);
   const strips = board.filter((s) => s.note && (columns === 1 || s.rows.length % 2 === 0)).length; // otherwise the note fills the empty half
   const fit = Math.floor((height - 134 - 33 * board.length - 42 * strips) / lines);
-  const rowHeight = Math.max(44, Math.min(columns === 2 ? 80 : 66, fit));
-  return { columns, rowHeight, size: columns === 1 ? 'large' : rowHeight < 56 ? 'dense' : 'roomy', scrolls: fit < 44 };
+  if (columns === 1 && fit < MIN_ROW) return layout(board, height, 2);
+  const rowHeight = Math.max(MIN_ROW, Math.min(columns === 2 ? 80 : 66, fit));
+  return { columns, rowHeight, size: columns === 1 ? (rowHeight < LARGE_ROW ? 'compact' : 'large') : rowHeight < 56 ? 'dense' : 'roomy', scrolls: fit < MIN_ROW };
 }
 
 /**

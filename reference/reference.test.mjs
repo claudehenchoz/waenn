@@ -56,6 +56,14 @@ test('departures share a row when they go the same way', () => {
   assert.deepEqual(group('Bellevue'), [['11 Tiefenbrunnen', '15 Tiefenbrunnen'], ['4 Rehalp', '5 Rehalp', '5 Bahnhof Stadelhofen'].sort(), ['5 Albisgütli', '5 Laubegg'], ['5 Wollishoferplatz']].sort());
 });
 
+test('full-width rows whenever they fit', () => {
+  const board = (...rows) => rows.map((n, i) => ({ rows: Array(n).fill({}), note: i === 2 ? {} : null }));
+  assert.deepEqual(layout(board(4, 6, 0), 844), { columns: 1, rowHeight: 56, size: 'large', scrolls: false });
+  assert.deepEqual(layout(board(6, 6, 0), 844), { columns: 1, rowHeight: 47, size: 'compact', scrolls: false });
+  assert.equal(layout(board(7, 6, 0), 844).columns, 2);
+  assert.equal(layout(board(4, 5, 0), 640).columns, 2);
+});
+
 test('the top of the Polybahn is not offered to someone at the bottom', () => {
   const at = (to, category, number, m) => ({ category, number, to, stop: { departure: `2026-12-30T10:${m}:00+0100`, delay: null } });
   const boards = { 8503499: [at('Zürich Polyterrasse', 'FUN', '24', '05')], 8503500: [at('Zürich Central (Polybahn)', 'FUN', '24', '05')] };

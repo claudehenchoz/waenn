@@ -302,14 +302,14 @@ class RowView(context: Context) : TapView(context) {
 
     override fun draw(c: Canvas, w: Float, h: Float) {
         pressed(c)
-        val two = fit.columns == 2; val dense = fit.size == "dense"
-        var name = if (!two) 19f else if (dense) 13.5f else 15f
-        val sub = if (!two) 15.5f else if (dense) 13f else 14.5f
-        val bigSize = if (!two) 38f else if (dense) 26f else 32f
-        val plate = if (!two) 38f else if (dense) 28f else 36f
-        val gap = if (!two) 10f else if (dense) 7f else 8f
-        val wi = if (!two) 16f else if (dense) 12f else 14f
-        val wh = if (!two) 20f else if (dense) 15f else 17f
+        val two = fit.columns == 2; val large = fit.size == "large"; val dense = fit.size == "dense"
+        var name = if (large) 19f else if (dense) 13.5f else 15f
+        val sub = if (large) 15.5f else if (dense) 13f else 14.5f
+        val bigSize = if (large) 38f else if (dense) 26f else 32f
+        val plate = if (large) 38f else if (dense) 28f else 36f
+        val gap = if (large) 10f else if (dense) 7f else 8f
+        val wi = if (large) 16f else if (dense) 12f else 14f
+        val wh = if (large) 20f else if (dense) 15f else 17f
         val r = row; val cy = h / 2
 
         // Plates. Lines that share the row stack up, the next one on top.

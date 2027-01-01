@@ -111,6 +111,7 @@ class LookTest {
             Stop(name, name, metres, p[0], p[1], runs.flatMapIndexed { i, r -> (0..1).map { n ->
                 Departure(r[0], if (r[0].length > 1) Type.BUS else Type.TRAM, "$name$i.$n", null, shortName(r[1]), now + 30 + (5 + 3 * i + 15 * n) * 60, i % 2, true, stops = r.drop(2).map(::shortName)) } })
         }
+        draw("24-full-width-compact", "lake") { s -> s.with(listOf(stop("Bäckeranlage", 200.0), stop("Kalkbreite", 300.0), stop("Bellevue", 340.0)), now) }
         val change = { s: Snapshot -> s.with(listOf(stop("Bäckeranlage", 200.0), stop("Kalkbreite", 300.0)), now) }
         draw("22-shared-ways", "lake", change = change)
         val first = buildBoard(change(fixture("lake")).stops, now)[0].rows.first { it.lines == listOf("8") && it.terminal != "Hardturm" && it.terminal != "Wollishoferplatz" }

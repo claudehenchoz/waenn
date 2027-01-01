@@ -16,7 +16,8 @@ const val LEAVE_NOW_SECONDS = 60
 const val CLOCK_AFTER_SECONDS = 3600
 const val SHOW_WITHIN_SECONDS = 3600
 const val LOOK_AHEAD_SECONDS = 10 * 3600 // only for the next departure when nothing leaves within the hour
-const val ONE_COLUMN_MAX_ROWS = 9
+const val MIN_ROW = 44 // the smallest comfortable tap
+const val LARGE_ROW = 50 // what the large type needs
 
 /** Straight-line metres to minutes on foot. 1.3 allows for corners, 75 m a minute is an unhurried walk. */
 fun walkMinutes(metres: Double): Int = maxOf(1, Math.ceil(metres * 1.3 / 75).toInt())
@@ -189,16 +190,16 @@ fun buildBoard(stops: List<Stop>, now: Long, clockOnly: Boolean = false): List<S
     }.filter { it.rows.isNotEmpty() || it.note != null }
 }
 
-/** Everything fits on one screen: rows shrink to suit. [height] is the screen in dp. */
-fun fit(board: List<StopBoard>, height: Int): Fit {
-    val rows = board.sumOf { it.rows.size }
-    val columns = if (rows <= ONE_COLUMN_MAX_ROWS) 1 else 2
+/** Everything fits on one screen: rows shrink to suit, and go side by side only when full-width ones don't fit. [height] is the screen in dp. */
+fun fit(board: List<StopBoard>, height: Int): Fit = fit(board, height, 1).takeIf { !it.scrolls } ?: fit(board, height, 2)
+
+private fun fit(board: List<StopBoard>, height: Int, columns: Int): Fit {
     val lines = board.sumOf { (it.rows.size + columns - 1) / columns }
     val strips = board.count { it.note != null && (columns == 1 || it.rows.size % 2 == 0) } // otherwise the note fills the empty half
     val max = if (columns == 2) 80 else 66
     val fit = if (lines == 0) max else Math.floorDiv(height - 134 - 33 * board.size - 42 * strips, lines)
-    val rowHeight = fit.coerceIn(44, max)
-    return Fit(columns, rowHeight, if (columns == 1) "large" else if (rowHeight < 56) "dense" else "roomy", fit < 44)
+    val rowHeight = fit.coerceIn(MIN_ROW, max)
+    return Fit(columns, rowHeight, if (columns == 1) (if (rowHeight < LARGE_ROW) "compact" else "large") else if (rowHeight < 56) "dense" else "roomy", fit < MIN_ROW)
 }
 
 /** A stop near the person, before its departures are known. [raw] is the API's name. */

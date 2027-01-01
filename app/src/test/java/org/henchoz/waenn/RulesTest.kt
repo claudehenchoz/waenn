@@ -128,6 +128,14 @@ class RulesTest {
         assertEquals(listOf("Hardturm", "Kirche Fluntern", "Wollishoferplatz"), buildBoard(listOf(s), t("17:28:30"))[0].rows.map { it.terminal }.map { if (it == "Zoo") "Kirche Fluntern" else it })
     }
 
+    @Test fun fullWidthRowsWheneverTheyFit() {
+        val row = Row("Zoo", listOf("8"), Type.TRAM, Show("8", "5", 0), false, null, emptyList())
+        fun board(vararg n: Int) = n.mapIndexed { i, k -> StopBoard("$i", "$i", 4, List(k) { row }, if (i == 2) Note(listOf("8"), listOf(Type.TRAM), "closer") else null) }
+        assertEquals(Fit(1, 56, "large", false), fit(board(4, 6, 0), 844))
+        assertEquals(Fit(1, 47, "compact", false), fit(board(6, 6, 0), 844))
+        assertEquals(2, fit(board(7, 6, 0), 844).columns); assertEquals(2, fit(board(4, 5, 0), 640).columns)
+    }
+
     @Test fun topOfThePolybahnIsNotOffered() {
         fun at(to: String, category: String, number: String, m: String) =
             """{"stationboard":[{"category":"$category","number":"$number","to":"$to","stop":{"departure":"2026-12-30T10:$m:00+0100","delay":null}}]}"""

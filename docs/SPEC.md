@@ -56,19 +56,19 @@ Fixed, so a line is always in the same place.
 
 ### Fitting on one screen
 Code: `layout`.
-- Up to 9 rows in total: one column. More: two columns.
+- One column whenever its rows can be at least 44 px high: full-width rows look cleaner. Two columns only when they can't.
 - Row height = (screen height − 134 − 33 per stop − 42 per full-width note) ÷ lines of rows, rounded down. At most 66 px in one column or 80 px in two.
 - With two columns, a note fills the empty half beside an odd last row. Otherwise it is a full-width strip.
 - Never go below 44 px, the smallest comfortable tap. If that doesn't fit, which happens at Central on a small phone, let the page scroll. Never hide a line.
 
-| | One column | Two columns, roomy | Two columns, dense |
-|---|---|---|---|
-| Row height | up to 66 | 56 to 80 | 44 to 55 |
-| Plate | 38 | 36 | 28 |
-| Terminal | 19 | 15, wraps | 13.5, one line |
-| Then, late | 15.5 | 14.5 | 13 |
-| Big number | 38 | 32 | 26 |
-| Clock time as big number | 26 | 22 | 18 |
+| | One column, large | One column, compact | Two columns, roomy | Two columns, dense |
+|---|---|---|---|---|
+| Row height | 50 to 66 | 44 to 49 | 56 to 80 | 44 to 55 |
+| Plate | 38 | 36 | 36 | 28 |
+| Terminal | 19 | 15, one line | 15, wraps | 13.5, one line |
+| Then, late | 15.5 | 14.5 | 14.5 | 13 |
+| Big number | 38 | 32 | 32 | 26 |
+| Clock time as big number | 26 | 22 | 22 | 18 |
 
 ### Measurements
 At 390 px wide. Columns stretch on wider phones and sizes stay the same.

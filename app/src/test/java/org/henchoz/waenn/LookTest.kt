@@ -30,6 +30,7 @@ class LookTest {
     private fun run(stop: Stop, d: Departure): Live.Run {
         val r = Live.Run()
         if (d.type == Type.BOAT) { r.trip = Trip(listOf(at(stop.name, stop.id, d.at - 15, d.at, d), at("Horgen", "x", d.at + 1500, d.at + 1500, d)), false); return r }
+        if (d.stops.isNotEmpty()) { r.trip = Trip((listOf(stop.name) + d.stops).mapIndexed { k, n -> at(n, if (k == 0) stop.id else n, d.at + 90 * k, d.at + 90 * k, d) }, false); return r }
         val route = Data.routes[d.line]!!.let { if (it.indexOf(d.terminal) < it.indexOf(stop.name)) it.reversed() else it }
         val i = route.indexOf(stop.name); val speed = if (d.type == Type.FUNICULAR) 2.2 else 5.0
         var t = d.at
@@ -102,6 +103,19 @@ class LookTest {
     private fun fixtureBoat() = fixture("lake").stops[1].departures.first { it.terminal == "Kilchberg round trip" }.line + ">Kilchberg round trip"
 
     @Test fun stale() { draw("20-stale", "lake") { it.with(it.stops, now - 100) }; draw("21-clock-only", "central") { it.with(it.stops, now - 400) } }
+
+    /** Zoo, Kirche Fluntern and Langmauerstrasse in one row, 2 and 3 to Klusplatz in two. */
+    @Test @Config(qualifiers = "w390dp-h844dp-night-xhdpi") fun sharedWays() {
+        fun stop(name: String, metres: Double) = load("fixtures/runs.json").getJSONArray(name).let { a -> (0 until a.length()).map { a.getJSONArray(it).strings() } }.let { runs ->
+            val p = Data.stops[name]!!
+            Stop(name, name, metres, p[0], p[1], runs.flatMapIndexed { i, r -> (0..1).map { n ->
+                Departure(r[0], if (r[0].length > 1) Type.BUS else Type.TRAM, "$name$i.$n", null, shortName(r[1]), now + 30 + (5 + 3 * i + 15 * n) * 60, i % 2, true, stops = r.drop(2).map(::shortName)) } })
+        }
+        val change = { s: Snapshot -> s.with(listOf(stop("Bäckeranlage", 200.0), stop("Kalkbreite", 300.0)), now) }
+        draw("22-shared-ways", "lake", change = change)
+        val first = buildBoard(change(fixture("lake")).stops, now)[0].rows.first { it.lines == listOf("8") && it.terminal != "Hardturm" && it.terminal != "Wollishoferplatz" }
+        draw("23-shared-ways-card", "lake", "8>${first.terminal}", change = change)
+    }
 
     @Test fun states() {
         val activity = Robolectric.buildActivity(Activity::class.java).setup().get(); Look.init(activity)

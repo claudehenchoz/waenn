@@ -20,12 +20,15 @@ class Snapshot(
         DataOutputStream(bytes).run {
             writeInt(VERSION); writeUTF(place); writeDouble(lat); writeDouble(lon); writeLong(updatedAt); writeLong(selectedAt)
             writeBoolean(quiet); writeBoolean(chosen)
+            val runs = stops.flatMap { s -> s.departures.map { it.stops } }.distinct() // most departures share a few
+            val index = runs.withIndex().associate { it.value to it.index }
+            writeInt(runs.size); for (r in runs) { writeInt(r.size); r.forEach(::writeUTF) }
             writeInt(stops.size)
             for (s in stops) {
                 writeUTF(s.id); writeUTF(s.name); writeDouble(s.metres); writeDouble(s.lat); writeDouble(s.lon); writeInt(s.departures.size)
                 for (d in s.departures) {
                     writeUTF(d.line); writeByte(d.type.ordinal); writeUTF(d.trip ?: ""); writeUTF(d.date ?: ""); writeUTF(d.terminal)
-                    writeLong(d.planned); writeInt(d.late); writeBoolean(d.live); writeBoolean(d.cancelled)
+                    writeLong(d.planned); writeInt(d.late); writeBoolean(d.live); writeBoolean(d.cancelled); writeInt(index.getValue(d.stops))
                 }
             }
             writeInt(candidates.size)
@@ -37,7 +40,7 @@ class Snapshot(
     }
 
     companion object {
-        private const val VERSION = 1
+        private const val VERSION = 2
 
         fun read(file: File): Snapshot? = try {
             DataInputStream(file.readBytes().inputStream()).run {
@@ -45,11 +48,12 @@ class Snapshot(
                 val place = readUTF(); val lat = readDouble(); val lon = readDouble(); val updated = readLong(); val selected = readLong()
                 val quiet = readBoolean(); val chosen = readBoolean()
                 val types = Type.entries
+                val runs = List(readInt()) { List(readInt()) { readUTF() } }
                 val stops = List(readInt()) {
                     val id = readUTF(); val name = readUTF(); val m = readDouble(); val y = readDouble(); val x = readDouble()
                     Stop(id, name, m, y, x, List(readInt()) {
                         Departure(readUTF(), types[readByte().toInt()], readUTF().ifEmpty { null }, readUTF().ifEmpty { null }, readUTF(),
-                            readLong(), readInt(), readBoolean(), readBoolean())
+                            readLong(), readInt(), readBoolean(), readBoolean(), runs[readInt()])
                     })
                 }
                 val candidates = List(readInt()) { Candidate(readUTF(), readUTF(), readDouble(), readDouble(), readDouble(), readUTF().ifEmpty { null }) }

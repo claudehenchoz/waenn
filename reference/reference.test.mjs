@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildBoard, layout, seconds, selectStops, shortName, walkMinutes } from './board.mjs';
+import { buildBoard, departures, layout, seconds, selectStops, shortName, walkMinutes, ways } from './board.mjs';
 import { locate } from './position.mjs';
 
 const load = (f) => JSON.parse(readFileSync(new URL('../' + f, import.meta.url)));
@@ -43,6 +43,17 @@ test('a closer stop where it comes too late, or too soon to catch, does not hide
 test('with nothing in the next hour, the next departure from the closest stop is left', () => {
   const b = boardAt('01:00:30', ['A', 4, tram('Zoo', '01:02'), tram('Zoo', '05:10'), tram('Depot', '05:05')], ['B', 6, tram('Zoo', '05:00')]);
   assert.deepEqual(b.map((s) => [s.name, s.rows.map((r) => [r.terminal, r.next.text, r.then])]), [['A', [['Depot', '05:05', []]]]]);
+});
+
+// Real runs from the API, 4 January 2027. Each is [line, terminal, stops after this one].
+const RUNS = load('fixtures/runs.json');
+const group = (stop) => ways(departures({ stationboard: RUNS[stop].map(([number, to, ...via], i) => ({ category: 'T', number, to, passList: [stop, ...via].map((name) => ({ station: { name } })), stop: { departure: `2027-01-04T17:${10 + i}:00+0100`, delay: null } })) }, names))
+  .map((w) => w.list.map((d) => d.line + ' ' + d.terminal).sort()).sort();
+
+test('departures share a row when they go the same way', () => {
+  assert.deepEqual(group('Bäckeranlage'), [['31 Hermetschloo'], ['31 Kienastenwies'], ['8 Hardturm'], ['8 Kirche Fluntern', '8 Langmauerstrasse', '8 Zoo'], ['8 Wollishoferplatz']]);
+  assert.deepEqual(group('Kalkbreite'), [['2 Klusplatz'], ['2 Schlieren Geissweid'], ['3 Albisrieden'], ['3 Klusplatz']]);
+  assert.deepEqual(group('Bellevue'), [['11 Tiefenbrunnen', '15 Tiefenbrunnen'], ['4 Rehalp', '5 Rehalp', '5 Bahnhof Stadelhofen'].sort(), ['5 Albisgütli', '5 Laubegg'], ['5 Wollishoferplatz']].sort());
 });
 
 test('the top of the Polybahn is not offered to someone at the bottom', () => {

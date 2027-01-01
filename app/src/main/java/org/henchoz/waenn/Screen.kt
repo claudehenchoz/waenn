@@ -95,7 +95,7 @@ class Screen(context: Context) : FrameLayout(context) {
     }
 
     private fun first(s: StopBoard, r: Row): Departure? = snapshot?.stops?.firstOrNull { it.id == s.id }?.let { stop ->
-        stop.departures.filter { !it.cancelled && it.terminal == r.terminal && it.line in r.lines && it.at - now >= stop.walk * 60 }.minByOrNull { it.at }
+        stop.ways.firstOrNull { it.key == r.way }?.departures?.filter { !it.cancelled && it.at - now >= stop.walk * 60 }?.minByOrNull { it.at }
     }
 
     /** Built before it is needed, when there is nothing else to do, so that the first tap is quick too. */
@@ -112,7 +112,7 @@ class Screen(context: Context) : FrameLayout(context) {
         val stop = snapshot?.stops?.firstOrNull { it.id == s.id } ?: return
         val dep = which ?: first(s, r) ?: return
         val v = prepare()
-        opened = from; openedAt = s.id to r.terminal
+        opened = from; openedAt = s.id to r.way
         scrim!!.visibility = VISIBLE
         scroll.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
         scroll.descendantFocusability = FOCUS_BLOCK_DESCENDANTS

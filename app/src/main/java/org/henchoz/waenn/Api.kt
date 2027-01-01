@@ -11,7 +11,8 @@ import java.net.URLEncoder
 object Api {
     private const val BASE = "https://transport.opendata.ch/v1/"
     private const val FIELDS = "&showCancelled=1&fields[]=stationboard/category&fields[]=stationboard/number&fields[]=stationboard/to" +
-        "&fields[]=stationboard/trip&fields[]=stationboard/stop/departure&fields[]=stationboard/stop/delay&fields[]=stationboard/cancelled"
+        "&fields[]=stationboard/trip&fields[]=stationboard/stop/departure&fields[]=stationboard/stop/delay&fields[]=stationboard/cancelled" +
+        "&fields[]=stationboard/passList/station/name"
 
     class Nearby(val place: String?, val stops: List<Candidate>)
 
@@ -24,8 +25,7 @@ object Api {
      * So ask from [LATEST_SECONDS] back, and drop what has really left. The limit covers those extra minutes too.
      */
     fun departures(id: String, boat: Boolean, now: Long = System.currentTimeMillis() / 1000): List<Departure> = stillToCome(get(
-        "stationboard?id=${enc(id)}&datetime=${enc(dateAndTime(now - LATEST_SECONDS))}&limit=${if (boat) 40 else 180}$FIELDS" +
-            if (boat) "&fields[]=stationboard/passList/station/name" else "", ::readDepartures), now)
+        "stationboard?id=${enc(id)}&datetime=${enc(dateAndTime(now - LATEST_SECONDS))}&limit=${if (boat) 40 else 180}$FIELDS", ::readDepartures), now)
 
     /** Keeps the last minute, for the vehicle that is standing at the stop. */
     fun stillToCome(all: List<Departure>, now: Long) = all.filter { it.at > now - 60 }
@@ -99,6 +99,7 @@ object Api {
 
     fun readDepartures(r: JsonReader): List<Departure> {
         val out = ArrayList<Departure>()
+        val short = HashMap<String, String>(); val runs = HashMap<List<String>, List<String>>() // the same few runs, over and over
         r.obj { top ->
             if (top != "stationboard") r.skipValue() else r.list {
                 var type: Type? = null; var line = ""; var to = ""; var trip: String? = null; var date: String? = null
@@ -122,7 +123,8 @@ object Api {
                     // A boat that ends where it starts is a round trip: name it after the stop in the middle.
                     val loop = p != null && p.size > 2 && p.first() == p.last()
                     out.add(Departure(line, t, trip, date, if (loop) shortName(p!![p.size / 2]) + " round trip" else shortName(to),
-                        seconds(time), delay?.toInt() ?: 0, delay != null, cancelled))
+                        seconds(time), delay?.toInt() ?: 0, delay != null, cancelled,
+                        if (p == null || t == Type.BOAT) emptyList() else p.drop(1).map { short.getOrPut(it) { shortName(it) } }.let { runs.getOrPut(it) { it } }))
                 }
             }
         }

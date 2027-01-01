@@ -9,7 +9,7 @@ These are the owner's requirements. Everything else serves them.
 2. Show, in minutes, when each line goes next. Focus on the ones that can be reached on foot, and show the ones that are too soon as inactive.
 3. Show delays.
 4. Show everything on one screen.
-5. Group lines going to the same terminal, with the next time and the two after it.
+5. Group departures going the same way, with the next time and the two after it.
 6. Look polished.
 7. Make lines easy to recognise by their colours.
 8. Tap any connection to see where the vehicle is, on a card that updates live.
@@ -33,7 +33,11 @@ This is weak on Zürich's hills. From Zähringerplatz, ETH/Universitätsspital i
 
 ### Rows
 Code: `buildBoard`. For each stop:
-- **One row per terminal.** Different lines to the same terminal share the row (6 and 10 to Bahnhofplatz/HB). Their plates stack, with the one that comes next on top.
+- **One row per way.** Departures share a row when they make the same stops from here for more than half of the shorter ride, and are either
+  - the same line (8 to Kirche Fluntern and 8 to Zoo), or
+  - different lines to the same terminal (6 and 10 to Bahnhofplatz/HB). Their plates stack, with the one that comes next on top. From Kalkbreite, 2 and 3 to Klusplatz part after two stops, so each has its own row.
+- **The name on a row** is where the big number ends, as on the front of the vehicle. The ones after it can end elsewhere on the same way: the card says where for each.
+- Without a list of stops, the same terminal counts as the same way. Boats always go by terminal.
 - **Only the next 60 minutes.** Leave out anything later, also from the "then" times and the card's choices. A terminal with nothing to catch in that time has no row, such as a tram's odd last run to the depot. If that leaves the whole board empty, see "Nothing nearby" below.
 - **Each line and terminal appears once,** at the closest stop where it can be caught. A further stop shows those lines as small plates with "closer at Central". If it has nothing else: "Same trams, closer at Bürkliplatz".
 - **Reachable** means leaving in at least the walking time, counted in seconds, delay included.
@@ -46,7 +50,7 @@ Code: `buildBoard`. For each stop:
 
 ### Order
 Fixed, so a line is always in the same place.
-- A line's two directions sit side by side. `data/routes.json` lists each route from its left terminal to its right one.
+- A line's two directions sit side by side. `data/routes.json` lists each route from its left terminal to its right one. A run that goes further or turns off counts by its last stop on that route. With more than two ways, the two most frequent come first.
 - Rows go by line number: trams, buses, funiculars. Boats go by time, since there are few.
 - A line with only one row pairs up with the next one like it. A merged row goes last, together with whatever it is paired with.
 
@@ -90,7 +94,7 @@ Screenshots 05 to 10. It opens over the board when a row is tapped, and follows 
 3. **Map.** Always shows the vehicle, the stop and the person, and zooms in as the vehicle gets closer. The stretch still to travel is solid, the rest of the route faint. The other lines are thin grey, which is enough to orient by. Label the person's stop, "You", and any stops that have room.
 4. **Where it is, in words:** "Between Haldenbach and ETH/Unispital", with "4 stops before yours" on the right. For boats and funiculars, "From the timetable".
 5. **Two lanes on the same time scale,** the vehicle above, the person below, both ending at the same line, the stop. If the person's dot is closer to the line, they make it. Scale: the longer of the two, at least 5 minutes, plus 8%.
-6. **Up to three departures to follow:** the one just missed, struck out, and the next ones. Tapping one switches the card to that vehicle. With merged lines each has its own plate.
+6. **Up to three departures to follow:** the one just missed, struck out, and the next ones. Tapping one switches the card to that vehicle. With merged lines each has its own plate. If they don't all end at the same terminal, each says where it ends.
 
 Position: `locate` in `reference/position.mjs`. It moves in a straight line between stops, by time. Slide to each new position over a second, and hold still rather than move backwards when an update puts the vehicle further back.
 

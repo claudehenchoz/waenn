@@ -23,6 +23,8 @@ class CardState(
     val where: String, val side: String, val ticks: List<Long>, val choices: List<Departure>, val merged: Boolean,
 ) {
     val left = maxOf(0, dep.at - now)
+    /** They go the same way but don't all end at the same place, so each says where. */
+    val ends = choices.distinctBy { it.terminal }.size > 1
     val spare = left - walk * 60
     val far = clockOnly || left >= CLOCK_AFTER_SECONDS
     val count = if (far) clock(dep.at) else "${left / 60}:${(left % 60).toString().padStart(2, '0')}"
@@ -59,7 +61,7 @@ class Sheet(context: Context) : ViewGroup(context) {
     private val map = MapView(context); private val where = WhereView(context); private val lanes = Lanes(context)
     private val choices = List(3) { Choice(context) }
 
-    private var stop: Stop? = null; private var terminal = ""; private var lines = emptySet<String>()
+    private var stop: Stop? = null; private var way = ""
     private var dep: Departure? = null
     private var leftAt = 0L
     private var verdict: Verdict? = null
@@ -78,7 +80,7 @@ class Sheet(context: Context) : ViewGroup(context) {
     private var redo: () -> Unit = {}
 
     fun open(s: Stop, row: Row, first: Departure, again: () -> Unit) {
-        stop = s; terminal = row.terminal; lines = row.lines.toSet(); redo = again
+        stop = s; way = row.way; redo = again
         whereLines = 1; verdict = null
         accessibilityPaneTitle = "${row.type.word} to ${row.terminal}"
         follow(first)
@@ -99,8 +101,10 @@ class Sheet(context: Context) : ViewGroup(context) {
     /** Every second, and whenever new data comes in. */
     fun update(snapshot: Snapshot?, you: DoubleArray?, now: Long, clockOnly: Boolean) {
         val s = snapshot?.stops?.firstOrNull { it.id == stop?.id }?.also { stop = it } ?: stop ?: return
-        val all = s.departures.filter { it.terminal == terminal && it.line in lines }
         var f = dep ?: return
+        val mineNow = s.departures.firstOrNull { it.key == f.key && it.terminal == f.terminal }?.let(s::way) ?: s.ways.firstOrNull { it.key == way }
+        val all = mineNow?.departures.orEmpty()
+        if (mineNow != null) way = mineNow.key
         all.firstOrNull { it.key == f.key }?.let { f = it; dep = it }
         val ahead = all.soon(now)
 
@@ -142,9 +146,9 @@ class Sheet(context: Context) : ViewGroup(context) {
         val list = (listOfNotNull(ahead.lastOrNull { it.at - now < s.walk * 60 }) + ahead.filter { it.at - now >= s.walk * 60 }).take(3).toMutableList()
         if (list.none { it.key == f.key }) { if (list.size == 3) list[2] = f else list.add(f); list.sortBy { it.at } }
         val ticks = if (at != null) (0 until mine).map { trip!!.stops[mine].leave - trip.stops[it].leave } else emptyList()
-        val state = CardState(f, s.name, s.walk, now, clockOnly, v, words, side, ticks, list, lines.size > 1 && f.type != Type.BOAT)
+        val state = CardState(f, s.name, s.walk, now, clockOnly, v, words, side, ticks, list, (ahead + f).distinctBy { it.line }.size > 1 && f.type != Type.BOAT)
 
-        head.set(f.line, f.type, terminal, s.name)
+        head.set(f.line, f.type, f.terminal, s.name)
         count.set(state); where.set(state); lanes.set(state)
         choices.forEachIndexed { i, c -> c.set(list.getOrNull(i), state) }
         val hasMap = at != null || !run.missing && trip == null
@@ -347,7 +351,7 @@ private class Choice(context: Context) : TapView(context) {
     }
     override fun says(): String {
         val n = dep ?: return ""; val t = s!!.label(n)
-        return "Follow ${if (s!!.merged) "the ${n.line} " else "the one "}" + (if (t.contains(':')) "at $t" else if (t == "now") "leaving now" else "in " + t.replace("min", if (t == "1 min") "minute" else "minutes"))
+        return "Follow ${if (s!!.merged) "the ${n.line} " else "the one "}${if (s!!.ends) "to ${n.terminal} " else ""}" + (if (t.contains(':')) "at $t" else if (t == "now") "leaving now" else "in " + t.replace("min", if (t == "1 min") "minute" else "minutes"))
     }
     override fun draw(c: Canvas, w: Float, h: Float) {
         val n = dep ?: return; val s = s ?: return
@@ -359,10 +363,15 @@ private class Choice(context: Context) : TapView(context) {
         val t = s.label(n); val late = if (n.late > 0) "+${n.late}" else ""
         val tw = p.measureText(t); val plate = if (s.merged) 29f else 0f; val lw = if (late.isEmpty()) 0f else 7 + q.measureText(late)
         var x = (w - plate - tw - lw) / 2
-        if (s.merged) { Look.plate(c, n.line, n.type, x, h / 2 - 11, 22f); x += 29 }
-        val base = Look.mid(h / 2, 16f)
+        val cy = if (s.ends) 16f else h / 2
+        if (s.merged) { Look.plate(c, n.line, n.type, x, cy - 11, 22f); x += 29 }
+        if (s.ends) {
+            val e = Look.narrow(n.terminal, 12.5f, 500, Look.mute, w - 12, 92); val end = Look.cut(n.terminal, e, w - 12)
+            c.drawText(end, (w - e.measureText(end)) / 2, Look.mid(34f, 12.5f), e)
+        }
+        val base = Look.mid(cy, 16f)
         c.drawText(t, x, base, p); if (dead) Look.strike(c, x, base, tw, p)
-        if (late.isNotEmpty()) { c.drawText(late, x + tw + 7, Look.mid(h / 2, 13f), q); if (dead) Look.strike(c, x + tw + 7, Look.mid(h / 2, 13f), lw - 7, q) }
+        if (late.isNotEmpty()) { c.drawText(late, x + tw + 7, Look.mid(cy, 13f), q); if (dead) Look.strike(c, x + tw + 7, Look.mid(cy, 13f), lw - 7, q) }
         if (isFocused && !isInTouchMode) focused(c, 11f)
     }
 }

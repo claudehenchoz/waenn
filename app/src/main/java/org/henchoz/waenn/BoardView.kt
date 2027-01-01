@@ -56,7 +56,7 @@ class BoardView(context: Context) : ViewGroup(context) {
         return (f != fit).also { fit = f }
     }
 
-    fun row(stop: String, terminal: String): RowView? = cards.firstOrNull { it.stop?.id == stop }?.rows?.firstOrNull { it.row.terminal == terminal }
+    fun row(stop: String, way: String): RowView? = cards.firstOrNull { it.stop?.id == stop }?.rows?.firstOrNull { it.row.way == way }
 
     override fun onMeasure(ws: Int, hs: Int) {
         if (refit()) cards.forEachIndexed { i, c -> c.bind(board?.get(i), fit) }

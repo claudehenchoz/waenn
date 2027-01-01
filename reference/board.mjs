@@ -39,6 +39,7 @@ export function departures(response, names) {
     return {
       line: j.number, type: TYPE[j.category], trip: j.trip?.id ?? null,
       terminal: loop ? shortName(stops[Math.floor(stops.length / 2)], names) + ' round trip' : shortName(j.to, names),
+      stops: j.category === 'BAT' ? [] : stops.slice(1).map((n) => shortName(n, names)), // the ones still to come
       planned, late: j.stop.delay || 0, live: j.stop.delay !== null, at: planned + (j.stop.delay || 0) * 60,
     };
   });
@@ -49,8 +50,36 @@ const label = (d, now) => (d.at - now >= CLOCK_AFTER_SECONDS ? clock(d.at) : Str
 const ahead = (d, now, within) => d.at > now && d.at - now < within;
 const reachable = (d, walk, now) => d.at - now >= walk * 60;
 
-/** Lines sharing a terminal at one stop become one row. Null when nothing can be reached. */
-function toRow(terminal, list, walk, now) {
+const shared = (a, b) => { const i = a.stops.findIndex((s, n) => s !== b.stops[n]); return i < 0 ? a.stops.length : i; };
+
+/** Together for more than half of the shorter ride. Without stops to compare, the terminal has to do. */
+const sameWay = (a, b) => (a.stops.length && b.stops.length ? shared(a, b) * 2 > Math.min(a.stops.length, b.stops.length) : a.terminal === b.terminal);
+const order = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+/** Longest first, each joins the one it stays with longest, or else the most frequent one. Time plays no part, so rows stay put. */
+function join(parts, fits) {
+  const out = [];
+  for (const p of [...parts].sort((a, b) => b.lead.stops.length - a.lead.stops.length || order(a.key, b.key))) {
+    const best = out.filter((w) => fits(w.lead, p.lead) && sameWay(w.lead, p.lead))
+      .sort((a, b) => shared(b.lead, p.lead) - shared(a.lead, p.lead) || b.list.length - a.list.length)[0];
+    if (best) best.list = [...best.list, ...p.list]; else out.push({ ...p });
+  }
+  return out;
+}
+
+/** Departures that share a row: first within each line, then across lines that end at the same terminal. lead goes furthest. */
+export function ways(all) {
+  const runs = new Map();
+  for (const d of all) {
+    const key = [d.line, d.terminal, d.stops.join('|')].join('>'), id = d.type + key;
+    (runs.get(id) || runs.set(id, { lead: d, key, list: [] }).get(id)).list.push(d);
+  }
+  const lines = join([...runs.values()], (a, b) => a.line === b.line && a.type === b.type);
+  return join(lines, (a, b) => a.terminal === b.terminal);
+}
+
+/** Departures going the same way from one stop become one row. Null when nothing can be reached. */
+function toRow(way, list, walk, now) {
   const sorted = [...list].sort((a, b) => a.at - b.at);
   const ok = sorted.filter((d) => reachable(d, walk, now));
   const missed = sorted.filter((d) => !reachable(d, walk, now)).at(-1); // only the closest miss is shown
@@ -59,7 +88,7 @@ function toRow(terminal, list, walk, now) {
   const show = (d) => ({ line: d.line, text: label(d, now), late: d.late });
   const lines = [next.line, ...new Set(sorted.map((d) => d.line).filter((l) => l !== next.line))]; // next one on top
   return {
-    terminal, lines, type: next.type,
+    way, terminal: next.terminal, lines, type: next.type,
     next: { ...show(next), leaveNow: next.at - now - walk * 60 < LEAVE_NOW_SECONDS, trip: next.trip },
     tooSoon: missed ? { line: missed.line, text: missed.at - now < 60 ? 'now' : label(missed, now) } : null,
     then: rest.slice(0, 2).map(show),
@@ -74,9 +103,11 @@ function arrange(rows, routes) {
   const single = new Map(), left = [], pairs = [];
   for (const r of rows) (r.lines.length > 1 || r.type === 'boat' ? left : single.get(r.lines[0]) || single.set(r.lines[0], []).get(r.lines[0])).push(r);
   for (const [line, rs] of single) {
-    const route = routes[line] || [], place = (r) => { const i = route.indexOf(r.terminal); return i < 0 ? 1e3 : i; };
-    rs.sort((a, b) => place(a) - place(b));
-    while (rs.length > 1) pairs.push(rs.splice(0, 2)); // the line's two directions, side by side
+    // The last stop on the known route, so a run beyond it or off it still counts as that direction.
+    const route = routes[line] || [], place = ({ way: { lead } }) => [...lead.stops, lead.terminal].map((s) => route.indexOf(s)).filter((i) => i >= 0).at(-1) ?? 1e3;
+    const byPlace = (a, b) => place(a) - place(b) || order(a.way.key, b.way.key);
+    rs.sort((a, b) => b.way.list.length - a.way.list.length || byPlace(a, b)); // a rare run elsewhere must not push the usual two apart
+    while (rs.length > 1) pairs.push(rs.splice(0, 2).sort(byPlace)); // the line's two directions, side by side
     left.push(...rs);
   }
   left.sort(byLine);
@@ -94,14 +125,17 @@ export function buildBoard({ stops, now, names, routes }) {
   const seen = new Map();
   const board = stops.map(({ name, walk, response }) => {
     const own = new Map(), repeats = new Map();
-    const soon = departures(response, names).filter((d) => ahead(d, now, SHOW_WITHIN_SECONDS)), keyOf = (d) => d.line + '>' + d.terminal;
-    for (const d of soon) if (reachable(d, walk, now) && !seen.has(keyOf(d))) seen.set(keyOf(d), name);
+    const all = departures(response, names), wayOf = new Map(ways(all).flatMap((w) => w.list.map((d) => [d, w])));
+    const soon = all.filter((d) => ahead(d, now, SHOW_WITHIN_SECONDS)), keyOf = (d) => d.line + '>' + d.terminal;
+    // Whatever goes the same way is settled here too, even if it only leaves later.
+    for (const w of new Set(soon.filter((d) => reachable(d, walk, now)).map((d) => wayOf.get(d)))) for (const d of w.list) if (!seen.has(keyOf(d))) seen.set(keyOf(d), name);
     for (const d of soon) {
       const first = seen.get(keyOf(d)) ?? name; // not caught anywhere yet: it can still be the one just missed
       if (first !== name) { repeats.set(d.line, { at: first, type: d.type }); continue; }
-      (own.get(d.terminal) || own.set(d.terminal, []).get(d.terminal)).push(d);
+      const w = wayOf.get(d);
+      (own.get(w) || own.set(w, []).get(w)).push(d);
     }
-    const rows = arrange([...own].map(([t, list]) => toRow(t, list, walk, now)).filter(Boolean), routes);
+    const rows = arrange([...own].map(([w, list]) => toRow(w, list, walk, now)).filter(Boolean), routes).map(({ way, ...row }) => row);
     for (const r of rows) r.lines.forEach((l) => repeats.delete(l));
     const at = [...new Set([...repeats.values()].map((r) => r.at))].join(' and '), types = [...new Set([...repeats.values()].map((r) => r.type))];
     const lines = [...repeats.keys()].sort((a, b) => a - b);
@@ -111,7 +145,7 @@ export function buildBoard({ stops, now, names, routes }) {
   if (board.some((s) => s.rows.length)) return board;
   for (const { name, walk, response } of stops) { // nothing within the hour: the next one from the closest stop
     const [next] = departures(response, names).filter((d) => ahead(d, now, LOOK_AHEAD_SECONDS) && reachable(d, walk, now)).sort((a, b) => a.at - b.at);
-    if (next) return [{ name, walk, rows: [toRow(next.terminal, [next], walk, now)], note: null }];
+    if (next) return [{ name, walk, rows: [toRow(undefined, [next], walk, now)].map(({ way, ...row }) => row), note: null }];
   }
   return [];
 }

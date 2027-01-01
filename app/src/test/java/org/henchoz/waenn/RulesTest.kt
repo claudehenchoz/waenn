@@ -102,6 +102,32 @@ class RulesTest {
         assertEquals(listOf("A"), b.map { it.name }); assertEquals(listOf("Depot" to "05:05"), b[0].rows.map { it.terminal to it.next.text })
     }
 
+    /** Real runs, as in the reference test. Every [step] minutes one leaves. */
+    private fun runs(stop: String, from: String, step: Int = 1): List<Departure> = load("fixtures/runs.json").getJSONArray(stop).let { a -> (0 until a.length()).map { a.getJSONArray(it).strings() } }
+        .mapIndexed { i, r -> Departure(r[0], Type.TRAM, "$i", null, shortName(r[1]), t(from) + i * step * 60, 0, true, stops = r.drop(2).map(::shortName)) }
+
+    @Test fun departuresShareARowWhenTheyGoTheSameWay() {
+        fun group(stop: String) = ways(runs(stop, "17:10:00")).map { w -> w.departures.map { it.line + " " + it.terminal }.toSet() }.toSet()
+        assertEquals(setOf(setOf("31 Hermetschloo"), setOf("31 Kienastenwies"), setOf("8 Hardturm"), setOf("8 Kirche Fluntern", "8 Zoo", "8 Langmauerstrasse"), setOf("8 Wollishoferplatz")), group("Bäckeranlage"))
+        assertEquals(setOf(setOf("2 Klusplatz"), setOf("3 Klusplatz"), setOf("2 Schlieren Geissweid"), setOf("3 Albisrieden")), group("Kalkbreite"))
+        assertEquals(setOf(setOf("11 Tiefenbrunnen", "15 Tiefenbrunnen"), setOf("4 Rehalp", "5 Rehalp", "5 Bahnhof Stadelhofen"), setOf("5 Albisgütli", "5 Laubegg"), setOf("5 Wollishoferplatz")), group("Bellevue"))
+    }
+
+    @Test fun aSharedRowIsNamedAfterTheNextOneAndKeepsItsPlace() {
+        val all = runs("Bäckeranlage", "17:30:00").filter { it.terminal in setOf("Hardturm", "Zoo", "Kirche Fluntern") }
+        fun order(first: String) = listOf(stop("Bäckeranlage", 200.0, *(all.sortedBy { it.terminal != first }.mapIndexed { i, d -> d.copy(planned = t("17:40:00") + i * 60) }.toTypedArray())))
+        for (first in listOf("Zoo", "Kirche Fluntern")) {
+            val rows = buildBoard(order(first), t("17:28:30"))[0].rows
+            assertEquals(listOf("Hardturm", first), rows.map { it.terminal }); assertEquals(1, rows[1].then.size)
+        }
+    }
+
+    @Test fun aRareRunDoesNotPushTheUsualTwoApart() {
+        val all = runs("Bäckeranlage", "17:40:00").filter { it.line == "8" && it.terminal != "Langmauerstrasse" }
+        val s = stop("Bäckeranlage", 200.0, *(all + all.filter { it.terminal != "Wollishoferplatz" }.map { it.copy(trip = it.trip + "b", planned = it.planned + 600) }).toTypedArray())
+        assertEquals(listOf("Hardturm", "Kirche Fluntern", "Wollishoferplatz"), buildBoard(listOf(s), t("17:28:30"))[0].rows.map { it.terminal }.map { if (it == "Zoo") "Kirche Fluntern" else it })
+    }
+
     @Test fun topOfThePolybahnIsNotOffered() {
         fun at(to: String, category: String, number: String, m: String) =
             """{"stationboard":[{"category":"$category","number":"$number","to":"$to","stop":{"departure":"2026-12-30T10:$m:00+0100","delay":null}}]}"""
@@ -148,7 +174,9 @@ class RulesTest {
     @Test fun snapshotSurvivesTheDisk() {
         val s = fixture("lake"); val f = File.createTempFile("board", null)
         s.write(f); val r = Snapshot.read(f)!!
-        assertEquals(s.stops.map { it.departures }, r.stops.map { it.departures }); assertEquals(s.place, r.place); assertEquals(s.updatedAt, r.updatedAt)
+        assertEquals(s.stops.map { it.departures }, r.stops.map { it.departures })
+        val w = s.with(listOf(s.stops[0].with(runs("Kalkbreite", "17:10:00"))), 0); w.write(f); assertEquals(w.stops[0].departures, Snapshot.read(f)!!.stops[0].departures); s.write(f)
+        assertEquals(s.place, r.place); assertEquals(s.updatedAt, r.updatedAt)
         f.writeText("nonsense"); assertNull(Snapshot.read(f))
     }
 

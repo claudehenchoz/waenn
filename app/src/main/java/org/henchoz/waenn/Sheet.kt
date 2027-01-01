@@ -1,19 +1,10 @@
 package org.henchoz.waenn
 
-import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.DashPathEffect
 import android.graphics.Paint
-import android.view.MotionEvent
-import android.view.VelocityTracker
-import android.view.View
-import android.view.ViewConfiguration
-import android.view.ViewGroup
 import android.view.accessibility.AccessibilityNodeInfo
-import android.view.animation.PathInterpolator
-import kotlin.math.abs
-import kotlin.math.roundToInt
 
 enum class Verdict { TIME, NOW, TOO_SOON, LEFT, CANCELLED }
 
@@ -48,14 +39,8 @@ class CardState(
 }
 
 /** The live card. It follows one vehicle, and moves on to the next when that one has left. */
-class Sheet(context: Context) : ViewGroup(context) {
-    private val d = resources.displayMetrics.density
-    private fun px(v: Float) = (v * d).roundToInt()
-
-    var onClose: () -> Unit = {}
+class Sheet(context: Context) : Drawer(context) {
     var runOf: (Departure) -> Live.Run = Live::run
-    var bottomInset = 24
-    val isOpen get() = visibility == VISIBLE
 
     private val head = Head(context); private val close = CloseButton(context); private val count = Count(context)
     private val map = MapView(context); private val where = WhereView(context); private val lanes = Lanes(context)
@@ -68,9 +53,6 @@ class Sheet(context: Context) : ViewGroup(context) {
     private var whereLines = 1; private var showMap = true
 
     init {
-        setWillNotDraw(false)
-        visibility = GONE
-        isClickable = true
         for (v in listOf(head, close, count, map, where, lanes) + choices) addView(v)
         map.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS // the line under it says the same
         close.setOnClickListener { onClose() }
@@ -84,17 +66,11 @@ class Sheet(context: Context) : ViewGroup(context) {
         whereLines = 1; verdict = null
         accessibilityPaneTitle = "${row.type.word} to ${row.terminal}"
         follow(first)
-        visibility = VISIBLE
         again()
-        animate().cancel()
-        if (ValueAnimator.areAnimatorsEnabled()) {
-            translationY = 64 * d
-            animate().translationY(0f).setDuration(280).setInterpolator(PathInterpolator(.2f, .8f, .2f, 1f)).start()
-        } else translationY = 0f
-        post { head.requestFocus(); head.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null) }
+        show(true, head)
     }
 
-    fun hide() { visibility = GONE; map.rest(); stop = null; dep = null }
+    override fun hide() { super.hide(); map.rest(); stop = null; dep = null }
 
     private fun follow(d: Departure) { dep = d; leftAt = 0; verdict = null }
 
@@ -176,10 +152,6 @@ class Sheet(context: Context) : ViewGroup(context) {
     override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
         val w = (r - l) / d
         var y = 14f
-        fun put(v: View, x0: Float, x1: Float, top: Float, h: Float) {
-            v.measure(MeasureSpec.makeMeasureSpec(px(x1) - px(x0), MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(px(h), MeasureSpec.EXACTLY))
-            v.layout(px(x0), px(top), px(x1), px(top) + px(h))
-        }
         put(head, 12f, w - 12 - 44 - 8, y, 48f); put(close, w - 56, w - 12, y + 2, 44f); y += 60
         put(count, 12f, w - 12, y, 71.7f); y += 83.7f
         put(map, 12f, w - 12, y, mapHeight); y += mapHeight + 9
@@ -187,38 +159,6 @@ class Sheet(context: Context) : ViewGroup(context) {
         put(lanes, 12f, w - 12, y, 84f); y += 96
         val cw = (w - 24 - 16) / 3
         choices.forEachIndexed { i, c -> put(c, 12 + i * (cw + 8), 12 + i * (cw + 8) + cw, y, 46f) }
-    }
-
-    override fun onDraw(c: Canvas) { c.drawRoundRect(0f, 0f, width.toFloat(), height + 26 * d, 26 * d, 26 * d, Look.fill(Look.panel)) }
-
-    // ---- Swipe down to close ------------------------------------------------------------------------------------
-
-    private val slop = ViewConfiguration.get(context).scaledTouchSlop
-    private var downX = 0f; private var downY = 0f
-    private var speed: VelocityTracker? = null
-
-    override fun onInterceptTouchEvent(e: MotionEvent): Boolean {
-        if (e.actionMasked == MotionEvent.ACTION_DOWN) { downX = e.rawX; downY = e.rawY }
-        return e.actionMasked == MotionEvent.ACTION_MOVE && e.rawY - downY > slop && e.rawY - downY > abs(e.rawX - downX)
-    }
-
-    @Suppress("ClickableViewAccessibility") // there is a close button
-    override fun onTouchEvent(e: MotionEvent): Boolean {
-        // Raw positions, because the card itself moves under the finger.
-        val raw = MotionEvent.obtain(e).apply { setLocation(e.rawX, e.rawY) }
-        val v = speed ?: VelocityTracker.obtain().also { speed = it }
-        v.addMovement(raw); raw.recycle()
-        when (e.actionMasked) {
-            MotionEvent.ACTION_MOVE -> { animate().cancel(); translationY = maxOf(0f, e.rawY - downY - slop) }
-            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                v.computeCurrentVelocity(1000)
-                val fast = v.yVelocity > 900 * d && translationY > 10 * d
-                v.recycle(); speed = null
-                if (e.actionMasked == MotionEvent.ACTION_UP && (fast || translationY > 110 * d)) onClose()
-                else animate().translationY(0f).setDuration(200).start()
-            }
-        }
-        return true
     }
 }
 
@@ -238,7 +178,7 @@ private class Head(context: Context) : DpView(context) {
     }
 }
 
-private class CloseButton(context: Context) : TapView(context) {
+class CloseButton(context: Context) : TapView(context) {
     override fun says() = "Close"
     override fun draw(c: Canvas, w: Float, h: Float) {
         c.drawCircle(w / 2, h / 2, w / 2, Look.fill(if (isPressed) Look.line else Look.ground))

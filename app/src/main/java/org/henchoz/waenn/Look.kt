@@ -2,7 +2,6 @@ package org.henchoz.waenn
 
 import android.content.Context
 import android.content.res.AssetManager
-import android.content.res.Configuration
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
@@ -23,7 +22,7 @@ object Look {
 
     fun init(c: Context) {
         assets = c.applicationContext.assets
-        val night = c.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+        val night = Mode.of(c).isDark(c.resources.configuration)
         if (ground != 0 && night == dark) return
         dark = night
         paints.clear()

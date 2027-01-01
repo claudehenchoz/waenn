@@ -25,6 +25,7 @@ class Screen(context: Context) : FrameLayout(context) {
     private val scroll = ScrollView(context).apply { isFillViewport = true; isVerticalScrollBarEnabled = false; addView(board) }
     private var scrim: View? = null
     private var sheetView: Sheet? = null
+    private var settings: SettingsSheet? = null
     private var message: Message? = null
     private var opened: RowView? = null
     private var openedAt = "" to ""
@@ -46,11 +47,13 @@ class Screen(context: Context) : FrameLayout(context) {
     }
 
     val isCardOpen get() = sheetView?.isOpen == true
+    val isSettingsOpen get() = settings?.isOpen == true
+    val isOpen get() = isCardOpen || isSettingsOpen
 
     fun insets(top: Int, bottom: Int) {
         board.safeTop = maxOf(40, top); board.safeBottom = maxOf(22, bottom)
-        sheetView?.bottomInset = maxOf(24, bottom)
-        board.requestLayout(); sheetView?.requestLayout(); message?.requestLayout()
+        for (v in listOfNotNull(sheetView, settings)) { v.bottomInset = maxOf(24, bottom); v.requestLayout() }
+        board.requestLayout(); message?.requestLayout()
         message?.setPadding(0, ((board.safeTop + 52) * d).roundToInt(), 0, 0)
     }
 
@@ -87,7 +90,7 @@ class Screen(context: Context) : FrameLayout(context) {
             board.show(b)
         } else {
             board.show(emptyList())
-            val m = message ?: Message(context, this).also { message = it; addView(it, 1) }
+            val m = message ?: Message(context, this).also { message = it; addView(it, 1); cover(isOpen) }
             m.setPadding(0, ((board.safeTop + 52) * d).roundToInt(), 0, 0)
             m.set(trouble)
         }
@@ -104,7 +107,7 @@ class Screen(context: Context) : FrameLayout(context) {
         scrim = dim; sheetView = v
         v.onClose = ::close
         v.runOf = { runOf(it) }
-        v.bottomInset = maxOf(24, if (board.safeBottom > 22) board.safeBottom else 0)
+        v.bottomInset = maxOf(24, board.safeBottom)
         addView(dim); addView(v, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT, Gravity.BOTTOM))
     }
 
@@ -113,25 +116,48 @@ class Screen(context: Context) : FrameLayout(context) {
         val dep = which ?: first(s, r) ?: return
         val v = prepare()
         opened = from; openedAt = s.id to r.way
-        scrim!!.visibility = VISIBLE
-        scroll.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
-        scroll.descendantFocusability = FOCUS_BLOCK_DESCENDANTS
+        cover(true)
         v.open(stop, r, dep) { v.update(snapshot, you, now, clockOnly) }
-        onCard(true)
+        onOpen(true)
     }
 
-    var onCard: (Boolean) -> Unit = {}
+    fun openSettings(slide: Boolean = true) {
+        if (isOpen) return
+        prepare() // the dimming
+        val v = settings ?: SettingsSheet(context).also {
+            settings = it
+            it.onClose = ::close; it.onMode = { m -> onMode(m) }; it.onAbout = { onAbout() }
+            it.bottomInset = maxOf(24, board.safeBottom)
+            addView(it, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT, Gravity.BOTTOM))
+        }
+        cover(true)
+        v.open(slide)
+        onOpen(true)
+    }
+
+    /** Dims what is behind an open card, and keeps focus and screen readers out of it. */
+    private fun cover(on: Boolean) {
+        scrim?.visibility = if (on) VISIBLE else GONE
+        for (v in listOfNotNull(scroll, message)) {
+            v.importantForAccessibility = if (on) IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS else IMPORTANT_FOR_ACCESSIBILITY_AUTO
+            v.descendantFocusability = if (on) FOCUS_BLOCK_DESCENDANTS else FOCUS_BEFORE_DESCENDANTS
+        }
+    }
+
+    var onOpen: (Boolean) -> Unit = {}
+    var onMode: (Mode) -> Unit = {}
+    var onAbout: () -> Unit = {}
 
     fun close() {
-        if (!isCardOpen) return
-        sheetView!!.hide(); scrim!!.visibility = GONE
-        scroll.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_AUTO
-        scroll.descendantFocusability = FOCUS_BEFORE_DESCENDANTS
-        (board.row(openedAt.first, openedAt.second) ?: opened)?.let {
+        if (!isOpen) return
+        val from = if (isSettingsOpen) board.settings else board.row(openedAt.first, openedAt.second) ?: opened
+        if (isSettingsOpen) settings!!.hide() else sheetView!!.hide()
+        cover(false)
+        from?.let {
             it.requestFocus(); it.post { it.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null) }
         }
         opened = null
-        onCard(false)
+        onOpen(false)
     }
 }
 

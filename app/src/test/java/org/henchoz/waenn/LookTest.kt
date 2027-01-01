@@ -6,6 +6,7 @@ import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.view.View
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -49,7 +50,7 @@ class LookTest {
         return TripStop(id, name, p[0], p[1], a, l, if (l == d.at) d.planned else l)
     }
 
-    private fun draw(name: String, place: String, open: String? = null, soon: Boolean = false, change: (Snapshot) -> Snapshot = { it }): Bitmap {
+    private fun draw(name: String, place: String, open: String? = null, soon: Boolean = false, settings: Boolean = false, change: (Snapshot) -> Snapshot = { it }): Bitmap {
         val activity = Robolectric.buildActivity(Activity::class.java).setup().get()
         Look.init(activity)
         val s = change(fixture(place)); val screen = Screen(activity)
@@ -67,6 +68,7 @@ class LookTest {
             lay(); show(); lay()
             screen.prepare().apply { animate().cancel(); translationY = 0f }
         }
+        if (settings) { screen.openSettings(slide = false); lay() }
         val bitmap = Bitmap.createBitmap(780, 1688, Bitmap.Config.ARGB_8888)
         screen.draw(Canvas(bitmap))
         File(out, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
@@ -116,6 +118,18 @@ class LookTest {
         draw("22-shared-ways", "lake", change = change)
         val first = buildBoard(change(fixture("lake")).stops, now)[0].rows.first { it.lines == listOf("8") && it.terminal != "Hardturm" && it.terminal != "Wollishoferplatz" }
         draw("23-shared-ways-card", "lake", "8>${first.terminal}", change = change)
+    }
+
+    /** The choice wins over the phone, which is light here, and the other way round. */
+    @Test fun settings() = settings("25-settings", Mode.DARK, true)
+    @Test @Config(qualifiers = "w390dp-h844dp-night-xhdpi") fun settingsLight() = settings("26-settings-light", Mode.LIGHT, false)
+    @Test @Config(sdk = [30]) fun settingsAndroid11() = settings("27-settings-android-11", Mode.DARK, true)
+    private fun settings(name: String, mode: Mode, dark: Boolean) {
+        val activity = Robolectric.buildActivity(Activity::class.java).setup().get()
+        assertEquals(Mode.SYSTEM, Mode.of(activity))
+        Look.init(activity); assertEquals(!dark, Look.dark)
+        Mode.choose(activity, mode); assertEquals(mode, Mode.of(activity))
+        draw(name, "lake", settings = true); assertEquals(dark, Look.dark)
     }
 
     @Test fun states() {

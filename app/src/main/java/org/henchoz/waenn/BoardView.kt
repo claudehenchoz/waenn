@@ -24,7 +24,7 @@ class BoardView(context: Context) : ViewGroup(context) {
     private fun px(v: Int) = (v * d).roundToInt()
 
     val place = PlaceView(context)
-    val about = AboutButton(context)
+    val settings = SettingsButton(context)
     private val time = TimeView(context)
     private val cards = ArrayList<StopCard>()
     private var board: List<StopBoard>? = null
@@ -34,7 +34,7 @@ class BoardView(context: Context) : ViewGroup(context) {
     var onRow: (StopBoard, Row, RowView) -> Unit = { _, _, _ -> }
     var onPress: (StopBoard, Row) -> Unit = { _, _ -> }
 
-    init { addView(place); addView(about); addView(time) }
+    init { addView(place); addView(settings); addView(time) }
 
     fun header(name: String, status: String?, clock: String) { place.set(name, status); time.set(clock) }
 
@@ -63,7 +63,7 @@ class BoardView(context: Context) : ViewGroup(context) {
         val w = MeasureSpec.getSize(ws)
         val exact = { v: Int -> MeasureSpec.makeMeasureSpec(v, MeasureSpec.EXACTLY) }
         time.measure(exact(px(62)), exact(px(HEADER)))
-        about.measure(exact(px(44)), exact(px(HEADER)))
+        settings.measure(exact(px(44)), exact(px(HEADER)))
         place.measure(exact(w - px(2 * SIDE + 2 + 62 + 44)), exact(px(HEADER)))
         var h = px(safeTop) + px(HEADER)
         for (c in cards) { c.measure(exact(w - 2 * px(SIDE)), 0); h += px(GAP) + c.measuredHeight }
@@ -74,7 +74,7 @@ class BoardView(context: Context) : ViewGroup(context) {
         val w = r - l; val y = px(safeTop)
         place.layout(px(SIDE + 2), y, px(SIDE + 2) + place.measuredWidth, y + place.measuredHeight)
         time.layout(w - px(SIDE) - time.measuredWidth, y, w - px(SIDE), y + time.measuredHeight)
-        about.layout(time.left - about.measuredWidth, y, time.left, y + about.measuredHeight)
+        settings.layout(time.left - settings.measuredWidth, y, time.left, y + settings.measuredHeight)
         var top = y + px(HEADER) + px(GAP)
         for (c in cards) { c.layout(px(SIDE), top, w - px(SIDE), top + c.measuredHeight); top += c.measuredHeight + px(GAP) }
     }
@@ -107,17 +107,6 @@ class PlaceView(context: Context) : TapView(context) {
         c.drawText(Look.cut(name, p, w - 36), 32f, Look.mid(if (s == null) 22f else 15.5f, 18f), p)
         if (s != null) { val q = Look.text(12.5f, 500, Look.mute, 90); c.drawText(Look.cut(s, q, w - 36), 32f, Look.mid(33f, 12.5f), q) }
         focused(c, 10f)
-    }
-}
-
-class AboutButton(context: Context) : TapView(context) {
-    override fun says() = "About this app"
-    override fun draw(c: Canvas, w: Float, h: Float) {
-        pressed(c, 22f)
-        c.drawCircle(w / 2, h / 2, 8f, Look.stroke(Look.mute, 1.7f))
-        c.drawCircle(w / 2, h / 2 - 3.6f, 1.15f, Look.fill(Look.mute))
-        c.drawLine(w / 2, h / 2 - .3f, w / 2, h / 2 + 3.8f, Look.stroke(Look.mute, 1.8f))
-        focused(c, 22f)
     }
 }
 

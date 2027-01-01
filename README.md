@@ -31,6 +31,7 @@ You're sitting in the middle of the Bäckeranlage. Which stop do you walk to, an
 - **Walking times are estimates too,** from the straight-line distance. Allow more uphill.
 - **Without a connection** you see the last departures, with a note of how old they are.
 - **Without your location** you can search for a stop instead.
+- **Light or dark:** the app follows your phone. To choose one yourself, tap the cog at the top.
 - **Privacy:** your location, to about 10 metres, and the stops you search for go to [transport.opendata.ch](https://transport.opendata.ch), which supplies the departures. Wänn itself collects nothing.
 - Wänn is only for the city of Zürich, and in English. It is not an official app of VBZ or ZVV.
 

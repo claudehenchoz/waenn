@@ -81,6 +81,13 @@ At 390 px wide. Columns stretch on wider phones and sizes stay the same.
 ### Header
 The place name is the street, from the first address in the nearby-stops response, without the house number. In version 1, tapping it finds the location again. The prototype cycles through three demo places instead, and the small arrow suggests a list. Leave the arrow out until there is a place picker.
 
+A cog left of the clock opens the settings.
+
+## Settings
+A card like the live card, with the same ways to close it. Two things are on it:
+- **Appearance:** System, Light or Dark. It applies at once, with the card still open, and is kept for the next start. System is the default. The chosen one has an outline, like the departures on the live card.
+- **About Wänn,** with the attribution.
+
 ## The live card
 Screenshots 05 to 10. It opens over the board when a row is tapped, and follows the vehicle behind the big number. From top to bottom:
 
@@ -103,7 +110,7 @@ When the followed vehicle leaves, show "Just left" for a few seconds, then follo
 Sheet: radius 26, padding 14 / 12 / 24, 12 px between parts. Plate 48. Countdown 54 px. Map 226 px high, radius 16. Lanes 84 px. Choices 46 px high, radius 12, the chosen one with a 2.5 px outline. It slides up 64 px in 280 ms. It closes with the button, a tap on the dimmed board, a swipe down or Escape.
 
 ## Look
-- `design/tokens.css` has the colours for light and dark. Follow the phone's setting.
+- `design/tokens.css` has the colours for light and dark. Follow the phone's setting, unless the person chose one in the settings.
 - `data/lines.json` has a plate and text colour per line. They are based on the VBZ network map, and lines 2, 3, 5, 7, 10, 11, 14 and 15 are adjusted so the digits stay readable. A line that isn't listed uses the default for its type.
 - **Shape shows the type:** tram square, bus round, funicular slanted, boat like a hull with a ship drawn on it. Colour alone is not enough, since several lines share one.
 - **On the map:** by day, pale lines (13, 33, 46) get a thin dark outline. At night, dark lines are drawn lighter. The plate itself never changes.
